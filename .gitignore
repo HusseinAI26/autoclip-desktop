@@ -1,0 +1,40 @@
+# Dependencies and build output
+frontend/node_modules/
+frontend/dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+node_modules/
+
+# Bundled runtimes and binaries (rebuilt or downloaded at release time)
+src-tauri/resources/python/
+src-tauri/resources/ffmpeg/
+src-tauri/resources/backend/
+*.exe
+*.msi
+*.dll
+*.pyd
+
+# Local data, QA work, backups, logs
+data/
+work/
+*.log
+backend.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets — never commit
+.env
+.env.*
+scripts/licence_private_key.txt
+*.key
+*.pem
+.claude/settings.local.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

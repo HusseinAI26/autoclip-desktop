@@ -1,0 +1,23 @@
+{
+  "id": "draft",
+  "title": "M09 acceptance",
+  "hook": "FRAME",
+  "title_style": "comic",
+  "title_motion": false,
+  "title_duration": 0.9,
+  "title_x_keyframes": [{ "time": 0, "value": 0.35 }, { "time": 0.8, "value": 0.65, "easing": "ease_in" }],
+  "revision": 1,
+  "aspect": "landscape",
+  "canvas_size": [320, 240],
+  "output_fps": 24,
+  "layout": "fit",
+  "original_audio": false,
+  "subtitles": false,
+  "language": "source",
+  "scenes": [
+    { "id": "early", "label": "Early", "start": 0, "end": 1,
+      "graphic": { "x": 0.2, "y": 0.55, "width": 0.3, "height": 0.2, "fill": "#FF0000", "stroke": "#FFFF00", "stroke_width": 0.02 } },
+    { "id": "late", "label": "Late", "start": 1, "end": 2, "video_scale_x": 0.8,
+      "graphic": { "x": 0.2, "y": 0.55, "width": 0.3, "height": 0.2, "fill": "#00FFFF", "stroke": "#FFFF00", "stroke_width": 0.02 } }
+  ]
+}

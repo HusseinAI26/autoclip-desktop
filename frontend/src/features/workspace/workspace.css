@@ -1,0 +1,42 @@
+@font-face{font-family:Inter;src:url('/fonts/InterVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+/* AutoClip tokens follow the reference palette (ref/tokens.css) so existing pages sit in the new shell. */
+:root[data-workspace=studio]{--ac-font-sans:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--ac-font-serif:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--ac-r-sm:4px;--ac-r-md:8px;--ac-r-lg:12px}
+:root[data-workspace=studio][data-theme=dark]{--ac-bg:#000;--ac-card:#111;--ac-ink:#fff;--ac-sub:#b4b4b4;--ac-muted:#949494;--ac-line:#2a2a2a;--ac-line-2:#1a1a1a;--ac-accent:#8acff3}
+
+/* Shell glue: the reference .ws layout drives the frame; AutoClip pages scroll inside .ws-main. */
+.ac-ws{font-family:var(--font-sans,var(--ac-font-sans));background:var(--color-bg,#000);color:var(--color-ink,#fff)}
+.ac-ws-main{outline:none;min-width:0}
+.ac-ws-main>.ant-layout{min-height:100%;background:transparent}
+.ac-ws .wordmark{text-decoration:none;color:inherit}
+.ac-topbar-tools{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:0;padding-right:24px}
+.ac-topbar-tools .ac-keep-awake-pill{font-size:12px;color:var(--color-ink-dim,#b4b4b4);border:1px solid var(--color-line-strong,#444);border-radius:999px;padding:4px 10px;white-space:nowrap;max-width:30vw;overflow:hidden;text-overflow:ellipsis}
+.ac-workspace-skip{position:fixed;left:12px;top:-100px;z-index:10000;padding:12px;background:#a9dcf7;color:#000;border-radius:8px}
+.ac-workspace-skip:focus{top:12px}
+.ac-ws :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #8dd0ef;outline-offset:3px}
+
+/* Reference page header row reused by AutoClip pages that keep their own bodies. */
+.ac-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.ac-howto ol{margin:0;padding-left:20px;display:grid;gap:6px;list-style:decimal}
+.ac-howto .ac-howto__tip{margin-top:8px}
+
+/* Editor panels (unchanged). */
+.ac-editor-panels{font-family:var(--ac-font-sans,Inter,sans-serif);height:100%;min-height:360px;min-width:0;display:grid;background:var(--ac-bg,#0d0d0d);color:var(--ac-ink,#dedede)}
+.ac-editor-main{display:grid;min-height:0;min-width:0}
+.ac-editor-main>section{min-width:0;min-height:0;overflow:auto;border:1px solid var(--ac-line,#303236);border-radius:4px}
+.ac-editor-tools{display:flex}.ac-editor-tools>nav{width:48px;flex-shrink:0;padding:4px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--ac-line,#303236)}
+.ac-editor-tools>div{flex:1;min-width:0;padding:16px}
+.ac-editor-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#151719;padding:12px}
+.ac-editor-properties{padding:16px}.ac-editor-timeline{min-width:0;min-height:0;overflow:auto;border:1px solid var(--ac-line,#303236);position:relative}
+.ac-editor-divider{touch-action:none;background:transparent;outline-offset:-2px!important}.ac-editor-divider:hover,.ac-editor-divider:focus-visible{background:#6bb7d7}
+.ac-editor-divider--left,.ac-editor-divider--right{cursor:col-resize}.ac-editor-divider--main{cursor:row-resize}
+.ac-editor-reset{position:sticky;top:4px;left:4px;z-index:1;border:1px solid var(--ac-line,#303236);border-radius:6px;background:var(--ac-card,#111);color:inherit;padding:6px 10px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ac-ws *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Home / Studio pieces that the reference draws with its own data. */
+.ac-mini-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.ac-home .pg-mini__frame{position:relative;background:linear-gradient(160deg,#1d2a33,#0d1216);overflow:hidden}
+.ac-studio-drop{display:grid;justify-items:center;gap:12px;text-align:center;padding:32px 16px;border:1px dashed var(--color-line-strong,#444);border-radius:12px;margin-top:12px}
+.ac-studio-set{padding:14px 0;border-top:1px solid var(--color-line,#1a1a1a)}
+.ac-studio-set:first-of-type{border-top:0}
+.ac-studio-clips{margin-top:8px;display:grid;gap:8px}
+.ac-studio-clip-meta{display:flex;align-items:center;gap:10px;flex-shrink:0}

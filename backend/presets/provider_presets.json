@@ -1,0 +1,1274 @@
+{
+  "schema_version": 1,
+  "version": 1,
+  "issued_at": "2026-10-14T00:00:00Z",
+  "notes": "Single product catalog for AutoClip 1.5.7. Existing AutoClip defaults are preserved. International endpoints follow public docs and the MIT-licensed @earendil-works/pi-ai 0.99.2 catalog (Copyright Earendil Works / Mario Zechner); this is a compiled snapshot, not a verbatim dump. Domestic and sponsor rows are first-party. Trademarked names identify the vendor only.",
+  "local_context_hint": "Local or LAN model: for long videos, raise the context length to 16384 or more, or the transcript gets cut.",
+  "aliases": {
+    "88api": "api88",
+    "88api.ai": "api88",
+    "api.88api.ai": "api88",
+    "apimart.ai": "apimart",
+    "api.apimart.ai": "apimart",
+    "deepseek-ai": "deepseek",
+    "moonshot": "kimi",
+    "moonshotai-cn": "kimi",
+    "kimi-k2": "kimi",
+    "zhipu": "glm",
+    "zhipuai": "glm",
+    "bigmodel": "glm",
+    "xai": "grok",
+    "x-ai": "grok",
+    "doubao": "seed",
+    "volcengine": "seed",
+    "volcengine-ark": "seed",
+    "ark": "seed",
+    "bytedance": "seed",
+    "volces": "seed",
+    "infistar.cc": "infistar",
+    "wuxianxinghe": "infistar",
+    "lm-studio": "lmstudio",
+    "lm_studio": "lmstudio",
+    "local": "ollama",
+    "whisper_local": "whisper",
+    "sensevoice_local": "sensevoice",
+    "google": "gemini",
+    "azure-openai-responses": "azure-openai"
+  },
+  "providers": {
+    "apimart": {
+      "display_name": "APIMart",
+      "ui_name": "APIMart",
+      "short_name": "APIMart",
+      "catalog_label": "APIMart",
+      "group": "recommended",
+      "protocol": "openai-completions",
+      "base_url": "https://api.apimart.ai/v1",
+      "accepted_hosts": [
+        "api.apimart.ai"
+      ],
+      "capabilities": [
+        "language",
+        "image",
+        "video"
+      ],
+      "docs_url": "https://go.apimart.ai/tw-autoclip",
+      "locked": true,
+      "default_model": "",
+      "catalog": [],
+      "catalog_image": [],
+      "openai_compat_remap": true,
+      "legacy_ui": true,
+      "api_key_setting": "apimart_api_key",
+      "placeholder": "sk-…",
+      "hint": "Sponsor. One key for language, image, and video models. The endpoint is preset.",
+      "cloud_hint": "Sponsor. One key for language, image, and video models. The endpoint is preset.",
+      "sponsor": {
+        "register_url": "https://go.apimart.ai/tw-autoclip",
+        "guide_url": "https://docs.apimart.ai/en/quickstart",
+        "offer": "Get an API key",
+        "description": "Create a key at APIMart and paste it here. The endpoint is already set.",
+        "topup_url": "https://www.apimart.ai/"
+      },
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "qwen3.8-flash",
+          "gemini-3.8-flash",
+          "deepseek-v4-flash"
+        ],
+        "vision": [
+          "qwen3.8-flash",
+          "gemini-3.8-flash"
+        ],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key"
+    },
+    "api88": {
+      "display_name": "88API Token Platform",
+      "ui_name": "88API Token Platform",
+      "short_name": "88API",
+      "catalog_label": "88API",
+      "group": "recommended",
+      "protocol": "openai-completions",
+      "base_url": "https://api.88api.ai/v1",
+      "capabilities": [
+        "language",
+        "image"
+      ],
+      "docs_url": "https://88api.ai/sign-up?aff=2PIc",
+      "locked": true,
+      "accepted_hosts": [
+        "88api.ai",
+        "api.88api.ai"
+      ],
+      "default_model": "",
+      "catalog": [],
+      "catalog_image": [
+        "gpt-image-1",
+        "dall-e-3",
+        "dall-e-2"
+      ],
+      "openai_compat_remap": true,
+      "legacy_ui": true,
+      "api_key_setting": "api88_api_key",
+      "placeholder": "sk-…",
+      "hint": "Sponsor partner. Language, image and audio models with a preset API endpoint.",
+      "cloud_hint": "Sponsor partner. New accounts get trial credit, with human support on the site.",
+      "sponsor": {
+        "register_url": "https://88api.ai/sign-up?aff=2PIc",
+        "guide_url": "https://github.com/zhouxiaoka/autoclip/blob/main/docs/88API_SETUP.md",
+        "offer": "New-user trial credit",
+        "description": "New users can receive trial credit via our referral link; live support is available on the platform.",
+        "topup_url": "https://88api.ai/"
+      },
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "qwen3.8-flash",
+          "qwen3.8-max",
+          "gemini-3.8-flash",
+          "gemini-3.5-flash"
+        ],
+        "vision": [
+          "qwen3.8-flash",
+          "qwen3.8-max",
+          "gemini-3.8-flash",
+          "gemini-3.5-flash"
+        ],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key"
+    },
+    "infistar": {
+      "display_name": "Infistar",
+      "ui_name": "Infistar",
+      "short_name": "Infistar",
+      "catalog_label": "Infistar",
+      "group": "recommended",
+      "protocol": "openai-completions",
+      "base_url": "https://infistar.cc/v1",
+      "accepted_hosts": [
+        "infistar.cc",
+        "www.infistar.cc",
+        "infistar.ai",
+        "www.infistar.ai"
+      ],
+      "capabilities": [
+        "language",
+        "image"
+      ],
+      "docs_url": "https://www.infistar.cc/register?aff=XLK3BCM6&ref_source=link",
+      "locked": true,
+      "default_model": "",
+      "catalog": [],
+      "catalog_image": [
+        "gpt-image-1",
+        "dall-e-3",
+        "doubao-seedream-5-0-260128",
+        "flux-1.1-pro",
+        "imagen-4",
+        "wanx2.1-t2i-turbo"
+      ],
+      "openai_compat_remap": true,
+      "legacy_ui": true,
+      "api_key_setting": "infistar_api_key",
+      "placeholder": "sk-…",
+      "hint": "Sponsor. One key for Claude, GPT, Gemini, DeepSeek and more. The endpoint is preset.",
+      "cloud_hint": "Sponsor partner. One key calls Claude / GPT / Gemini / DeepSeek and more; sign up with the partner link for trial credit.",
+      "sponsor": {
+        "register_url": "https://www.infistar.cc/register?aff=XLK3BCM6&ref_source=link",
+        "guide_url": "https://github.com/zhouxiaoka/autoclip/blob/main/docs/INFISTAR_SETUP.md",
+        "offer": "$5 free trial credit",
+        "description": "Register through the dedicated link to claim $5 in free trial credit.",
+        "topup_url": "https://www.infistar.cc/"
+      },
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "doubao-seed-2-1-turbo-260628",
+          "doubao-seed-2-1-pro-260628",
+          "qwen3.8-flash",
+          "qwen3.8-max",
+          "gemini-3.5-flash-lite",
+          "gemini-3.8-flash"
+        ],
+        "vision": [
+          "doubao-seed-2-1-turbo-260628",
+          "doubao-seed-2-1-pro-260628",
+          "qwen3.8-flash",
+          "qwen3.8-max",
+          "gemini-3.5-flash-lite",
+          "gemini-3.8-flash"
+        ],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key"
+    },
+    "deepseek": {
+      "display_name": "DeepSeek",
+      "short_name": "DeepSeek",
+      "catalog_label": "DeepSeek",
+      "group": "popular",
+      "protocol": "openai-completions",
+      "base_url": "https://api.deepseek.com",
+      "docs_url": "https://platform.deepseek.com/api_keys",
+      "default_model": "deepseek-flash",
+      "catalog": [
+        "deepseek-flash",
+        "deepseek-v4-pro"
+      ],
+      "openai_compat_remap": true,
+      "legacy_ui": true,
+      "api_key_setting": "deepseek_api_key",
+      "placeholder": "sk-…",
+      "hint": "Official DeepSeek API. Direct access in China; deepseek-flash is current V4.1.",
+      "cloud_hint": "Official DeepSeek API. Direct access in China; deepseek-flash is current V4.1.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "deepseek-flash"
+        ],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "dashscope": {
+      "display_name": "Alibaba Cloud Model Studio",
+      "ui_name": "Alibaba Cloud Model Studio",
+      "short_name": "Alibaba Cloud Model Studio",
+      "catalog_label": "Qwen",
+      "group": "popular",
+      "protocol": "openai-completions",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "capabilities": [
+        "language",
+        "asr",
+        "image"
+      ],
+      "docs_url": "https://bailian.console.aliyun.com/",
+      "referral": "https://www.aliyun.com/benefit?userCode=qmyj6jch",
+      "default_model": "qwen-plus",
+      "catalog": [
+        "qwen3.8-max",
+        "qwen3.8-flash",
+        "qwen3.7-plus",
+        "qwen-plus",
+        "qwen-plus-latest",
+        "qwen-max",
+        "qwen-max-latest",
+        "qwen-flash",
+        "qwen-vl-max",
+        "qwen-vl-plus"
+      ],
+      "catalog_image": [
+        "wanx2.1-t2i-turbo",
+        "wanx2.1-t2i-plus"
+      ],
+      "legacy_ui": true,
+      "api_key_setting": "dashscope_api_key",
+      "placeholder": "sk-…",
+      "hint": "Alibaba Cloud Model Studio. The API endpoint is preset.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "qwen3.8-flash",
+          "qwen3.8-max",
+          "qwen-vl-plus",
+          "qwen-plus"
+        ],
+        "vision": [
+          "qwen-vl-plus",
+          "qwen3.8-flash"
+        ],
+        "image": [
+          "qwen-image-2.0",
+          "wan2.7-image",
+          "wanx2.1-t2i-turbo",
+          "wanx2.1-t2i-plus"
+        ],
+        "asr": [
+          "qwen-audio-3.1-asr-flash",
+          "qwen-audio-3.0-asr-flash"
+        ]
+      },
+      "auth": "api_key",
+      "locked": true
+    },
+    "siliconflow": {
+      "display_name": "SiliconFlow",
+      "short_name": "SiliconFlow",
+      "group": "popular",
+      "protocol": "openai-completions",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "capabilities": [
+        "language",
+        "asr",
+        "image"
+      ],
+      "docs_url": "https://cloud.siliconflow.cn/account/ak",
+      "api_key_setting": "siliconflow_api_key",
+      "placeholder": "sk-…",
+      "hint": "SiliconFlow. Direct access in China. OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true
+    },
+    "seed": {
+      "display_name": "Seed (Volcengine Ark)",
+      "ui_name": "Seed",
+      "short_name": "Seed",
+      "catalog_label": "Seed",
+      "group": "popular",
+      "protocol": "openai-completions",
+      "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+      "capabilities": [
+        "language",
+        "image",
+        "video"
+      ],
+      "docs_url": "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey",
+      "default_model": "doubao-seed-2-1-lite-260915",
+      "catalog": [
+        "doubao-seed-2-1-lite-260915",
+        "doubao-seed-2-1-pro-260915",
+        "doubao-seed-2-1-turbo-260628",
+        "doubao-seed-evolving"
+      ],
+      "catalog_image": [
+        "doubao-seedream-5-0-260128"
+      ],
+      "openai_compat_remap": true,
+      "legacy_ui": true,
+      "api_key_setting": "seed_api_key",
+      "placeholder": "…",
+      "hint": "Volcengine Ark Seed. Direct access in China; Doubao Seed 2.1 series.",
+      "cloud_hint": "Volcengine Ark Seed. Direct access in China; Doubao Seed 2.1 series.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "doubao-seed-2-1-lite-260915"
+        ],
+        "vision": [
+          "doubao-seed-2-1-lite-260915"
+        ],
+        "image": [
+          "doubao-seedream-5-0-flash-260915",
+          "doubao-seedream-5-0-pro-260628",
+          "doubao-seedream-4-0-20260415",
+          "doubao-seedream-5-0-260128"
+        ],
+        "asr": []
+      },
+      "auth": "api_key",
+      "locked": true
+    },
+    "glm": {
+      "display_name": "Zhipu GLM",
+      "ui_name": "Zhipu GLM",
+      "short_name": "GLM",
+      "catalog_label": "GLM",
+      "group": "popular",
+      "protocol": "openai-completions",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "capabilities": [
+        "language",
+        "image"
+      ],
+      "docs_url": "https://open.bigmodel.cn/usercenter/apikeys",
+      "default_model": "glm-5.3",
+      "catalog": [
+        "glm-5.3",
+        "glm-5.2",
+        "glm-4.7"
+      ],
+      "openai_compat_remap": true,
+      "legacy_ui": true,
+      "api_key_setting": "glm_api_key",
+      "placeholder": "…",
+      "hint": "Zhipu API. Direct access in China; glm-5.3 is the current flagship.",
+      "cloud_hint": "Zhipu API. Direct access in China; glm-5.3 is the current flagship.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "glm-5.3"
+        ],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true
+    },
+    "kimi": {
+      "display_name": "Kimi (Moonshot)",
+      "ui_name": "Kimi",
+      "short_name": "Kimi",
+      "catalog_label": "Kimi",
+      "group": "popular",
+      "protocol": "openai-completions",
+      "base_url": "https://api.moonshot.cn/v1",
+      "docs_url": "https://platform.moonshot.cn/console/api-keys",
+      "default_model": "kimi-k2.6",
+      "catalog": [
+        "kimi-k3",
+        "kimi-k2.6",
+        "kimi-k2.5",
+        "kimi-k2.7-code"
+      ],
+      "openai_compat_remap": true,
+      "legacy_ui": true,
+      "api_key_setting": "kimi_api_key",
+      "placeholder": "sk-…",
+      "hint": "Moonshot Kimi. Direct access in China; good for long transcripts.",
+      "cloud_hint": "Moonshot Kimi. Direct access in China; good for long transcripts.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "kimi-k2.6",
+          "kimi-k3"
+        ],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "minimax-cn": {
+      "display_name": "MiniMax",
+      "short_name": "MiniMax",
+      "group": "popular",
+      "protocol": "anthropic-messages",
+      "base_url": "https://api.minimaxi.com/anthropic",
+      "docs_url": "https://platform.minimaxi.com",
+      "locked": true,
+      "api_key_setting": "minimax_cn_api_key",
+      "hint": "MiniMax China. Preset protocol is Anthropic Messages.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "capabilities": [
+        "language"
+      ]
+    },
+    "xiaomi": {
+      "display_name": "Xiaomi MiMo",
+      "short_name": "MiMo",
+      "group": "popular",
+      "protocol": "openai-completions",
+      "base_url": "https://api.xiaomimimo.com/v1",
+      "docs_url": "https://platform.xiaomimimo.com",
+      "api_key_setting": "xiaomi_api_key",
+      "hint": "Xiaomi MiMo. Direct access in China. OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "openai": {
+      "display_name": "OpenAI",
+      "short_name": "OpenAI",
+      "catalog_label": "OpenAI",
+      "group": "popular",
+      "protocol": "openai-responses",
+      "base_url": "https://api.openai.com/v1",
+      "capabilities": [
+        "language",
+        "image"
+      ],
+      "docs_url": "https://platform.openai.com/api-keys",
+      "default_model": "gpt-5-mini",
+      "catalog": [
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-5.6-luna",
+        "gpt-5.4",
+        "gpt-5.4-mini",
+        "gpt-5",
+        "gpt-5-mini",
+        "gpt-5-nano"
+      ],
+      "catalog_image": [
+        "gpt-image-1"
+      ],
+      "legacy_ui": true,
+      "api_key_setting": "openai_api_key",
+      "placeholder": "sk-…",
+      "hint": "Official OpenAI service. The API endpoint is preset.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "gpt-5-mini",
+          "gpt-4o-mini"
+        ],
+        "vision": [
+          "gpt-5-mini",
+          "gpt-4o-mini"
+        ],
+        "image": [
+          "gpt-image-2.5-flare",
+          "gpt-image-2",
+          "gpt-image-1",
+          "dall-e-3"
+        ],
+        "asr": [
+          "whisper-1"
+        ]
+      },
+      "auth": "api_key",
+      "locked": true
+    },
+    "gemini": {
+      "display_name": "Google Gemini",
+      "short_name": "Gemini",
+      "catalog_label": "Gemini",
+      "group": "popular",
+      "protocol": "google-generative-ai",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "docs_url": "https://aistudio.google.com/apikey",
+      "default_model": "gemini-3.8-flash",
+      "catalog": [
+        "gemini-3.8-flash",
+        "gemini-3.7-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-pro-preview",
+        "gemini-3-flash-preview",
+        "gemini-2.5-flash"
+      ],
+      "legacy_ui": true,
+      "api_key_setting": "gemini_api_key",
+      "placeholder": "AIza…",
+      "hint": "Gemini models from Google AI Studio.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "gemini-3.8-flash",
+          "gemini-2.5-flash"
+        ],
+        "vision": [
+          "gemini-3.8-flash",
+          "gemini-2.5-flash"
+        ],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "whisper": {
+      "display_name": "Whisper",
+      "short_name": "Whisper",
+      "group": "local",
+      "protocol": "local",
+      "base_url": "",
+      "auth": "none",
+      "capabilities": [
+        "asr"
+      ],
+      "docs_url": "https://github.com/openai/whisper",
+      "locked": false,
+      "hint": "On-device Whisper. Free transcription.",
+      "kind": "preset",
+      "candidates": {
+        "asr": [
+          "base"
+        ],
+        "analysis": [],
+        "vision": [],
+        "image": []
+      }
+    },
+    "sensevoice": {
+      "display_name": "SenseVoice",
+      "short_name": "SenseVoice",
+      "group": "local",
+      "protocol": "local",
+      "base_url": "",
+      "auth": "none",
+      "capabilities": [
+        "asr"
+      ],
+      "docs_url": "https://github.com/FunAudioLLM/SenseVoice",
+      "locked": false,
+      "hint": "On-device SenseVoice. Free transcription.",
+      "kind": "preset",
+      "candidates": {
+        "asr": [
+          "SenseVoiceSmall"
+        ],
+        "analysis": [],
+        "vision": [],
+        "image": []
+      }
+    },
+    "ollama": {
+      "display_name": "Ollama (local)",
+      "ui_name": "Ollama",
+      "short_name": "Ollama",
+      "group": "local",
+      "protocol": "openai-completions",
+      "base_url": "http://localhost:11434/v1",
+      "auth": "none",
+      "docs_url": "https://ollama.com/download",
+      "locked": false,
+      "default_model": "qwen2.5:7b",
+      "local_compat_remap": true,
+      "legacy_ui": true,
+      "api_key_setting": "openai_api_key",
+      "placeholder": "",
+      "hint": "Local Ollama, free and offline. Try: ollama pull qwen2.5:7b.",
+      "context_hint": "For long videos, raise the context to 16384 or more (OLLAMA_CONTEXT_LENGTH environment variable or the model's num_ctx), or the start of the transcript gets cut off.",
+      "local_app": "Ollama",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "qwen2.5:7b"
+        ],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "capabilities": [
+        "language"
+      ]
+    },
+    "lmstudio": {
+      "display_name": "LM Studio (local)",
+      "ui_name": "LM Studio",
+      "short_name": "LM Studio",
+      "group": "local",
+      "protocol": "openai-completions",
+      "base_url": "http://localhost:1234/v1",
+      "auth": "none",
+      "docs_url": "https://lmstudio.ai",
+      "locked": false,
+      "default_model": "",
+      "local_compat_remap": true,
+      "legacy_ui": true,
+      "api_key_setting": "openai_api_key",
+      "placeholder": "",
+      "hint": "Local LM Studio, free and offline. Load a model and start its Local Server.",
+      "context_hint": "For long videos, set Context Length to 16384 or more when loading the model in LM Studio, or requests fail or the transcript gets cut.",
+      "local_app": "LM Studio",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "capabilities": [
+        "language"
+      ]
+    },
+    "openrouter": {
+      "display_name": "OpenRouter",
+      "short_name": "OpenRouter",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://openrouter.ai/api/v1",
+      "capabilities": [
+        "language",
+        "image",
+        "video"
+      ],
+      "docs_url": "https://openrouter.ai/keys",
+      "api_key_setting": "openrouter_api_key",
+      "hint": "OpenRouter aggregation gateway.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true
+    },
+    "anthropic": {
+      "display_name": "Anthropic",
+      "short_name": "Anthropic",
+      "group": "more",
+      "protocol": "anthropic-messages",
+      "base_url": "https://api.anthropic.com",
+      "docs_url": "https://console.anthropic.com/settings/keys",
+      "default_model": "claude-haiku-5-5",
+      "catalog": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5",
+        "claude-opus-5-5"
+      ],
+      "api_key_setting": "anthropic_api_key",
+      "hint": "Anthropic Claude. Claude Haiku 5.5 is the cheap choice for picking and titling clips (about $0.10 per million input tokens). Bring your own key.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "claude-haiku-5-5"
+        ],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ],
+      "cloud_hint": "Anthropic Claude. Claude Haiku 5.5 is the cheap choice for picking and titling clips (about $0.10 per million input tokens). Bring your own key.",
+      "placeholder": "sk-ant-…"
+    },
+    "grok": {
+      "display_name": "Grok（xAI）",
+      "ui_name": "Grok",
+      "short_name": "Grok",
+      "catalog_label": "Grok",
+      "group": "more",
+      "protocol": "openai-responses",
+      "base_url": "https://api.x.ai/v1",
+      "docs_url": "https://console.x.ai",
+      "default_model": "grok-4.6",
+      "catalog": [
+        "grok-4.6",
+        "grok-4.5",
+        "grok-4.3"
+      ],
+      "openai_compat_remap": true,
+      "legacy_ui": true,
+      "api_key_setting": "grok_api_key",
+      "placeholder": "xai-…",
+      "hint": "xAI Grok. Requires an xAI account.",
+      "cloud_hint": "xAI Grok. Requires an xAI account.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [
+          "grok-4.6"
+        ],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "groq": {
+      "display_name": "Groq",
+      "short_name": "Groq",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://api.groq.com/openai/v1",
+      "docs_url": "https://console.groq.com/keys",
+      "api_key_setting": "groq_api_key",
+      "hint": "Groq. OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "mistral": {
+      "display_name": "Mistral",
+      "short_name": "Mistral",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://api.mistral.ai/v1",
+      "docs_url": "https://console.mistral.ai/api-keys",
+      "api_key_setting": "mistral_api_key",
+      "hint": "Mistral. First version uses an OpenAI-compatible endpoint.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "together": {
+      "display_name": "Together",
+      "short_name": "Together",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://api.together.ai/v1",
+      "docs_url": "https://api.together.ai/",
+      "api_key_setting": "together_api_key",
+      "hint": "Together AI. OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "fireworks": {
+      "display_name": "Fireworks",
+      "short_name": "Fireworks",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://api.fireworks.ai/inference/v1",
+      "docs_url": "https://fireworks.ai/account/api-keys",
+      "api_key_setting": "fireworks_api_key",
+      "hint": "Fireworks. OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "huggingface": {
+      "display_name": "Hugging Face",
+      "short_name": "Hugging Face",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://router.huggingface.co/v1",
+      "docs_url": "https://huggingface.co/settings/tokens",
+      "api_key_setting": "huggingface_api_key",
+      "hint": "Hugging Face Inference Router。",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "nvidia": {
+      "display_name": "NVIDIA",
+      "short_name": "NVIDIA",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "docs_url": "https://build.nvidia.com/settings/api-key",
+      "api_key_setting": "nvidia_api_key",
+      "hint": "NVIDIA NIM. OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "cerebras": {
+      "display_name": "Cerebras",
+      "short_name": "Cerebras",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://api.cerebras.ai/v1",
+      "docs_url": "https://cloud.cerebras.ai",
+      "api_key_setting": "cerebras_api_key",
+      "hint": "Cerebras. OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "baseten": {
+      "display_name": "Baseten",
+      "short_name": "Baseten",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://inference.baseten.co/v1",
+      "docs_url": "https://app.baseten.co",
+      "api_key_setting": "baseten_api_key",
+      "hint": "Baseten Inference. OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "azure-openai": {
+      "display_name": "Azure OpenAI",
+      "short_name": "Azure OpenAI",
+      "group": "more",
+      "protocol": "openai-responses",
+      "base_url": "",
+      "docs_url": "https://portal.azure.com",
+      "locked": false,
+      "api_key_setting": "azure_openai_api_key",
+      "hint": "Azure OpenAI. The endpoint includes a resource name; enter it yourself.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "capabilities": [
+        "language"
+      ]
+    },
+    "amazon-bedrock": {
+      "display_name": "Amazon Bedrock",
+      "short_name": "Bedrock",
+      "group": "more",
+      "protocol": "bedrock-converse-stream",
+      "base_url": "",
+      "docs_url": "https://console.aws.amazon.com/bedrock",
+      "locked": false,
+      "api_key_setting": "amazon_bedrock_api_key",
+      "hint": "Amazon Bedrock. Region and models depend on the account.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "capabilities": [
+        "language"
+      ]
+    },
+    "google-vertex": {
+      "display_name": "Google Vertex",
+      "short_name": "Vertex",
+      "group": "more",
+      "protocol": "google-vertex",
+      "base_url": "",
+      "docs_url": "https://console.cloud.google.com/vertex-ai",
+      "locked": false,
+      "api_key_setting": "google_vertex_api_key",
+      "hint": "Google Vertex AI. Region depends on the project.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "capabilities": [
+        "language"
+      ]
+    },
+    "cloudflare-workers-ai": {
+      "display_name": "Cloudflare Workers AI",
+      "short_name": "Workers AI",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "",
+      "docs_url": "https://developers.cloudflare.com/workers-ai/",
+      "locked": false,
+      "api_key_setting": "cloudflare_workers_ai_api_key",
+      "hint": "Cloudflare Workers AI. The endpoint includes an account ID; enter it yourself.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "capabilities": [
+        "language"
+      ]
+    },
+    "cloudflare-ai-gateway": {
+      "display_name": "Cloudflare AI Gateway",
+      "short_name": "AI Gateway",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "",
+      "docs_url": "https://developers.cloudflare.com/ai-gateway/",
+      "locked": false,
+      "api_key_setting": "cloudflare_ai_gateway_api_key",
+      "hint": "Cloudflare AI Gateway. The endpoint includes account and gateway IDs.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "capabilities": [
+        "language"
+      ]
+    },
+    "vercel-ai-gateway": {
+      "display_name": "Vercel AI Gateway",
+      "short_name": "Vercel",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://ai-gateway.vercel.sh/v1",
+      "docs_url": "https://vercel.com/docs/ai-gateway",
+      "api_key_setting": "vercel_ai_gateway_api_key",
+      "hint": "Vercel AI Gateway. OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "moonshotai": {
+      "display_name": "Moonshot AI",
+      "short_name": "Moonshot",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://api.moonshot.ai/v1",
+      "docs_url": "https://platform.moonshot.ai",
+      "api_key_setting": "moonshotai_api_key",
+      "hint": "Moonshot International. The endpoint differs from China Kimi.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "minimax": {
+      "display_name": "MiniMax International",
+      "short_name": "MiniMax Intl",
+      "group": "more",
+      "protocol": "anthropic-messages",
+      "base_url": "https://api.minimax.io/anthropic",
+      "docs_url": "https://www.minimax.io",
+      "api_key_setting": "minimax_api_key",
+      "hint": "MiniMax International. Preset protocol is Anthropic Messages.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "ant-ling": {
+      "display_name": "Ant Ling",
+      "short_name": "Ant Ling",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://api.ant-ling.com/v1",
+      "docs_url": "https://www.ant-ling.com",
+      "api_key_setting": "ant_ling_api_key",
+      "hint": "Ant Ling. OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "qianfan": {
+      "display_name": "Baidu Qianfan",
+      "short_name": "Qianfan",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://qianfan.baidubce.com/v2",
+      "docs_url": "https://console.bce.baidu.com/qianfan",
+      "api_key_setting": "qianfan_api_key",
+      "hint": "Baidu Qianfan. Common public-docs endpoint; verify before a formal release.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "hunyuan": {
+      "display_name": "Tencent Hunyuan",
+      "short_name": "Hunyuan",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://api.hunyuan.cloud.tencent.com/v1",
+      "docs_url": "https://cloud.tencent.com/product/hunyuan",
+      "api_key_setting": "hunyuan_api_key",
+      "hint": "Tencent Hunyuan. Common public-docs endpoint; verify before a formal release.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "capabilities": [
+        "language"
+      ]
+    },
+    "byteplus-modelark": {
+      "display_name": "BytePlus ModelArk",
+      "short_name": "BytePlus",
+      "group": "more",
+      "protocol": "openai-completions",
+      "base_url": "https://ark.ap-southeast.bytepluses.com/api/v3",
+      "docs_url": "https://console.byteplus.com/",
+      "api_key_setting": "byteplus_modelark_api_key",
+      "hint": "BytePlus ModelArk. Southeast Asia region, OpenAI-compatible.",
+      "kind": "preset",
+      "candidates": {
+        "analysis": [],
+        "vision": [],
+        "asr": [],
+        "image": []
+      },
+      "auth": "api_key",
+      "locked": true,
+      "accepted_hosts": [
+        "ark.ap-southeast.bytepluses.com",
+        "bytepluses.com"
+      ],
+      "capabilities": [
+        "language"
+      ]
+    }
+  },
+  "address_rules": {
+    "console_hosts": [
+      "ai.google.dev",
+      "aistudio.google.com",
+      "apimart.ai",
+      "docs.apimart.ai",
+      "aliyun.com",
+      "bailian.console.aliyun.com",
+      "chat.deepseek.com",
+      "chatgpt.com",
+      "console.cloud.google.com",
+      "console.volcengine.com",
+      "console.x.ai",
+      "dashscope.console.aliyun.com",
+      "deepseek.com",
+      "makersuite.google.com",
+      "openai.com",
+      "platform.deepseek.com",
+      "platform.moonshot.cn",
+      "platform.openai.com",
+      "www.88api.ai",
+      "www.aliyun.com",
+      "www.apimart.ai",
+      "www.deepseek.com",
+      "www.infistar.ai",
+      "www.infistar.cc",
+      "www.moonshot.cn",
+      "www.openai.com",
+      "www.volcengine.com"
+    ],
+    "console_suffixes": [
+      ".console.aliyun.com",
+      ".console.volcengine.com"
+    ]
+  }
+}

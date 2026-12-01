@@ -1,0 +1,42 @@
+.ac-home-content {
+  padding: clamp(18px, 4vw, 52px);
+}
+.ac-home-content .gc-entry {
+  padding: clamp(22px, 5vw, 56px);
+  border: 1px solid var(--ac-line);
+  border-radius: var(--ac-r-lg);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--ac-accent) 10%, var(--ac-card)), var(--ac-card) 62%);
+}
+.ac-home-content .gc-entry h1 {
+  margin: 0 0 20px;
+  color: var(--ac-ink);
+  font-size: clamp(24px, 4vw, 42px);
+}
+.ac-library-controls, .ac-library-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.ac-library-controls .ant-input-affix-wrapper {
+  width: min(100%, 240px);
+}
+.ac-library-controls .ant-select {
+  min-width: 120px;
+}
+.ac-library-error {
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid var(--ac-line);
+  border-radius: var(--ac-r-md);
+  overflow-wrap: anywhere;
+}
+.gc-source-link {
+  color: #a9dcf7;
+}
+
+/* Reference layout (Your sets): ProjectCards in an auto-fill grid inside the sets panel. */
+.ac-sets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.ac-clips-page .ac-library-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ac-clips-page .ac-library-controls>*{min-width:160px;flex:1 1 160px}

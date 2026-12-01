@@ -1,0 +1,487 @@
+[
+  {
+    "id": 229,
+    "group": "Cards",
+    "label": "Rising bars",
+    "kind": "rising_bars",
+    "text": "Reach: 35\nClicks: 60\nSales: 90",
+    "motion": "none"
+  },
+  {
+    "id": 230,
+    "group": "Cards",
+    "label": "Word pop",
+    "kind": "word_pop",
+    "text": "Make every frame count",
+    "motion": "none"
+  },
+  {
+    "id": 231,
+    "group": "Cards",
+    "label": "Bar comparison",
+    "kind": "bars",
+    "text": "Option A: 75\nOption B: 45",
+    "motion": "fade"
+  },
+  {
+    "id": 234,
+    "group": "Cards",
+    "label": "Growth",
+    "kind": "counter",
+    "text": "Growth",
+    "motion": "slide",
+    "counter_target": 65
+  },
+  {
+    "id": 235,
+    "group": "Cards",
+    "label": "Revenue",
+    "kind": "counter",
+    "text": "Revenue",
+    "motion": "fade",
+    "counter_target": 8500
+  },
+  {
+    "id": 236,
+    "group": "Cards",
+    "label": "Money",
+    "kind": "counter",
+    "text": "Savings",
+    "motion": "fade",
+    "counter_target": 1200
+  },
+  {
+    "id": 237,
+    "group": "Cards",
+    "label": "Goal hit",
+    "kind": "checklist",
+    "text": "Target reached\nNext milestone ready",
+    "motion": "slide"
+  },
+  {
+    "id": 238,
+    "group": "Cards",
+    "label": "Launch",
+    "kind": "headline",
+    "text": "Launch day",
+    "motion": "slide"
+  },
+  {
+    "id": 239,
+    "group": "Cards",
+    "label": "Audience",
+    "kind": "counter",
+    "text": "Viewers",
+    "motion": "slide",
+    "counter_target": 2500
+  },
+  {
+    "id": 240,
+    "group": "Cards",
+    "label": "AI",
+    "kind": "social_post",
+    "text": "AI WORKFLOW\nFrom idea to first cut",
+    "motion": "slide"
+  },
+  {
+    "id": 241,
+    "group": "Cards",
+    "label": "Metric",
+    "kind": "counter",
+    "text": "Engagement",
+    "motion": "slide",
+    "counter_target": 72
+  },
+  {
+    "id": 242,
+    "group": "Cards",
+    "label": "Floating grid list",
+    "kind": "list",
+    "text": "Plan     Film\nEdit      Publish",
+    "motion": "slide"
+  },
+  {
+    "id": 243,
+    "group": "Cards",
+    "label": "Soft blur in",
+    "kind": "headline",
+    "text": "Coming into focus",
+    "motion": "blur_in"
+  },
+  {
+    "id": 244,
+    "group": "Cards",
+    "label": "Headline slam",
+    "kind": "headline",
+    "text": "Breaking news",
+    "motion": "slam"
+  },
+  {
+    "id": 245,
+    "group": "Cards",
+    "label": "Headline (Explainer)",
+    "kind": "editorial",
+    "text": "THE EXPLAINER\nWhat changed and why",
+    "motion": "fade"
+  },
+  {
+    "id": 248,
+    "group": "Cards",
+    "label": "Ballot",
+    "kind": "checklist",
+    "text": "BALLOT\nOption A\nOption B",
+    "motion": "slide"
+  },
+  {
+    "id": 251,
+    "group": "Stickers",
+    "label": "Subscribe pill",
+    "kind": "text",
+    "text": "SUBSCRIBE",
+    "motion": "slide"
+  },
+  {
+    "id": 252,
+    "group": "Stickers",
+    "label": "Emphasis underline",
+    "kind": "text",
+    "text": "━━━━",
+    "motion": "slide"
+  },
+  {
+    "id": 253,
+    "group": "Stickers",
+    "label": "Pointing arrow",
+    "kind": "text",
+    "text": "➜",
+    "motion": "slide"
+  },
+  {
+    "id": 254,
+    "group": "Stickers",
+    "label": "Confetti",
+    "kind": "text",
+    "text": "✦ ✧ ✦",
+    "motion": "slide"
+  },
+  {
+    "id": 255,
+    "group": "Stickers",
+    "label": "Flame",
+    "kind": "text",
+    "text": "▲",
+    "motion": "slide"
+  },
+  {
+    "id": 256,
+    "group": "Stickers",
+    "label": "Cross",
+    "kind": "text",
+    "text": "✖",
+    "motion": "slide"
+  },
+  {
+    "id": 257,
+    "group": "Stickers",
+    "label": "Rocket",
+    "kind": "text",
+    "text": "▲\n┃",
+    "motion": "slide"
+  },
+  {
+    "id": 258,
+    "group": "Stickers",
+    "label": "Alert",
+    "kind": "text",
+    "text": "⚠",
+    "motion": "slide"
+  },
+  {
+    "id": 259,
+    "group": "Stickers",
+    "label": "Heart",
+    "kind": "text",
+    "text": "♥",
+    "motion": "slide"
+  },
+  {
+    "id": 260,
+    "group": "Stickers",
+    "label": "Chart up",
+    "kind": "text",
+    "text": "↗",
+    "motion": "slide"
+  },
+  {
+    "id": 261,
+    "group": "Stickers",
+    "label": "Clock",
+    "kind": "text",
+    "text": "◷",
+    "motion": "slide"
+  },
+  {
+    "id": 262,
+    "group": "Stickers",
+    "label": "Analytics",
+    "kind": "text",
+    "text": "▥",
+    "motion": "slide"
+  },
+  {
+    "id": 263,
+    "group": "Stickers",
+    "label": "Rocket launch",
+    "kind": "text",
+    "text": "↑\n△",
+    "motion": "slide"
+  },
+  {
+    "id": 264,
+    "group": "Stickers",
+    "label": "Data analysis",
+    "kind": "text",
+    "text": "▤",
+    "motion": "slide"
+  },
+  {
+    "id": 265,
+    "group": "Stickers",
+    "label": "Money",
+    "kind": "text",
+    "text": "$",
+    "motion": "slide"
+  },
+  {
+    "id": 266,
+    "group": "Stickers",
+    "label": "AI",
+    "kind": "text",
+    "text": "AI",
+    "motion": "slide"
+  },
+  {
+    "id": 267,
+    "group": "Stickers",
+    "label": "Contact",
+    "kind": "text",
+    "text": "✉",
+    "motion": "slide"
+  },
+  {
+    "id": 268,
+    "group": "Stickers",
+    "label": "Target hit",
+    "kind": "text",
+    "text": "◎",
+    "motion": "slide"
+  },
+  {
+    "id": 269,
+    "group": "Stickers",
+    "label": "Travel",
+    "kind": "text",
+    "text": "✈",
+    "motion": "slide"
+  },
+  {
+    "id": 270,
+    "group": "Stickers",
+    "label": "Social marketing",
+    "kind": "text",
+    "text": "↗ ♥",
+    "motion": "slide"
+  },
+  {
+    "id": 271,
+    "group": "Stickers",
+    "label": "Subscribe button",
+    "kind": "text",
+    "text": "▶ SUBSCRIBE",
+    "motion": "slide"
+  },
+  {
+    "id": 272,
+    "group": "Stickers",
+    "label": "Saving",
+    "kind": "text",
+    "text": "＋ $",
+    "motion": "slide"
+  },
+  {
+    "id": 273,
+    "group": "Stickers",
+    "label": "Growth",
+    "kind": "text",
+    "text": "↗ ＋",
+    "motion": "slide"
+  },
+  {
+    "id": 274,
+    "group": "Stickers",
+    "label": "Traffic",
+    "kind": "text",
+    "text": "⇄",
+    "motion": "slide"
+  },
+  {
+    "id": 275,
+    "group": "Stickers",
+    "label": "Social media",
+    "kind": "text",
+    "text": "♥ ＋",
+    "motion": "slide"
+  },
+  {
+    "id": 276,
+    "group": "Stickers",
+    "label": "Charts up",
+    "kind": "text",
+    "text": "▁▃▆",
+    "motion": "slide"
+  },
+  {
+    "id": 277,
+    "group": "Stickers",
+    "label": "Study",
+    "kind": "text",
+    "text": "▣",
+    "motion": "slide"
+  },
+  {
+    "id": 278,
+    "group": "Stickers",
+    "label": "Medical",
+    "kind": "text",
+    "text": "✚",
+    "motion": "slide"
+  },
+  {
+    "id": 279,
+    "group": "Stickers",
+    "label": "Road trip",
+    "kind": "text",
+    "text": "➜ ●",
+    "motion": "slide"
+  },
+  {
+    "id": 280,
+    "group": "Stickers",
+    "label": "Revenue",
+    "kind": "text",
+    "text": "$ ↗",
+    "motion": "slide"
+  },
+  {
+    "id": 281,
+    "group": "Stickers",
+    "label": "Gaming",
+    "kind": "text",
+    "text": "＋ ○",
+    "motion": "slide"
+  },
+  {
+    "id": 282,
+    "group": "Stickers",
+    "label": "Gaming community",
+    "kind": "text",
+    "text": "＋ ○ ○",
+    "motion": "slide"
+  },
+  {
+    "id": 283,
+    "group": "Shapes",
+    "label": "Circle",
+    "kind": "text",
+    "text": "●",
+    "motion": "none"
+  },
+  {
+    "id": 284,
+    "group": "Shapes",
+    "label": "Square",
+    "kind": "text",
+    "text": "■",
+    "motion": "none"
+  },
+  {
+    "id": 285,
+    "group": "Shapes",
+    "label": "Triangle",
+    "kind": "text",
+    "text": "▲",
+    "motion": "none"
+  },
+  {
+    "id": 286,
+    "group": "Shapes",
+    "label": "Diamond",
+    "kind": "text",
+    "text": "◆",
+    "motion": "none"
+  },
+  {
+    "id": 287,
+    "group": "Shapes",
+    "label": "Star",
+    "kind": "text",
+    "text": "★",
+    "motion": "none"
+  },
+  {
+    "id": 288,
+    "group": "Shapes",
+    "label": "Cross",
+    "kind": "text",
+    "text": "✚",
+    "motion": "none"
+  },
+  {
+    "id": 289,
+    "group": "Shapes",
+    "label": "Left arrow",
+    "kind": "text",
+    "text": "←",
+    "motion": "none"
+  },
+  {
+    "id": 290,
+    "group": "Shapes",
+    "label": "Right arrow",
+    "kind": "text",
+    "text": "→",
+    "motion": "none"
+  },
+  {
+    "id": 291,
+    "group": "Shapes",
+    "label": "Up arrow",
+    "kind": "text",
+    "text": "↑",
+    "motion": "none"
+  },
+  {
+    "id": 292,
+    "group": "Shapes",
+    "label": "Down arrow",
+    "kind": "text",
+    "text": "↓",
+    "motion": "none"
+  },
+  {
+    "id": 293,
+    "group": "Shapes",
+    "label": "Ring",
+    "kind": "text",
+    "text": "○",
+    "motion": "none"
+  },
+  {
+    "id": 294,
+    "group": "Shapes",
+    "label": "Hexagon",
+    "kind": "text",
+    "text": "⬢",
+    "motion": "none"
+  }
+]

@@ -1,0 +1,143 @@
+"""Optional operator-specified job budget; local jobs have no default total cap."""
+from __future__ import annotations
+
+import os
+import time
+from contextlib import contextmanager
+from contextvars import ContextVar
+from typing import Iterator, Optional
+
+CLIP_JOB_BUDGET_SEC = 0  # Local jobs have no aggregate wall-clock cap.
+
+_MESSAGE = "这次制作已超过时间上限，已停止。请重试；服务商一直很慢时可以换一个更快的模型。"
+
+
+class JobDurationExceeded(Exception):
+    """The clip/generation job used its wall-clock budget. Not a single-request timeout."""
+
+    def __init__(self) -> None:
+        super().__init__(_MESSAGE)
+
+
+class _Budget:
+    def __init__(self, seconds: float, started: float) -> None:
+        self.seconds = seconds
+        self.started = started
+        self.paused_at: Optional[float] = None
+        self.pause_depth = 0
+
+    def remaining(self) -> float:
+        end = self.paused_at if self.paused_at is not None else time.monotonic()
+        return self.seconds - (end - self.started)
+
+
+_current: ContextVar[Optional[_Budget]] = ContextVar("autoclip_clip_job_budget", default=None)
+
+
+def clip_job_budget_seconds() -> float:
+    raw = os.getenv("AUTOCLIP_CLIP_JOB_BUDGET_SEC")
+    if not raw:
+        return float(CLIP_JOB_BUDGET_SEC)
+    try:
+        value = float(raw)
+    except ValueError:
+        return float(CLIP_JOB_BUDGET_SEC)
+    return value if value > 0 else float(CLIP_JOB_BUDGET_SEC)
+
+
+def clip_job_active() -> bool:
+    return _current.get() is not None
+
+
+def budget_expired() -> bool:
+    budget = _current.get()
+    return budget is not None and budget.remaining() <= 0
+
+
+def ensure_clip_job_budget() -> None:
+    """Raise when this job has already used its wall-clock budget. No-op outside a job."""
+    if budget_expired():
+        raise JobDurationExceeded()
+
+
+def clip_job_read_timeout(default: float) -> float:
+    """Shorten one provider read so it cannot run past the budget. Unchanged outside a job."""
+    budget = _current.get()
+    if budget is None or budget.pause_depth:
+        return default
+    left = budget.remaining()
+    if left <= 0:
+        raise JobDurationExceeded()
+    return min(float(default), left)
+
+
+def bind_clip_job(seconds: Optional[float] = None):
+    """Start the budget if this task does not already have one. Nested binds are no-ops."""
+    if _current.get() is not None:
+        return None
+    limit = clip_job_budget_seconds() if seconds is None else seconds
+    if seconds is None and limit <= 0:
+        return None
+    return _current.set(_Budget(float(limit), time.monotonic()))
+
+
+def unbind_clip_job(token) -> None:
+    if token is not None:
+        _current.reset(token)
+
+
+@contextmanager
+def bound_clip_job(seconds: Optional[float] = None) -> Iterator[None]:
+    token = bind_clip_job(seconds)
+    try:
+        yield
+    finally:
+        unbind_clip_job(token)
+
+
+@contextmanager
+def pause_clip_job_budget() -> Iterator[None]:
+    """Freeze the provider/clip-job clock.
+
+    Time inside this block does not consume the production or render budget.
+    Local Whisper's own wall-clock cap lives in ``speech_recognizer`` (C2):
+    about 3× the audio duration, or ``config.timeout`` when that is set.
+    Model download uses this pause (so it still does not spend the provider
+    budget) but is not on that Whisper transcribe clock.
+    """
+    budget = _current.get()
+    if budget is None:
+        yield
+        return
+    outermost = budget.pause_depth == 0
+    if outermost:
+        budget.paused_at = time.monotonic()
+    budget.pause_depth += 1
+    try:
+        yield
+    finally:
+        budget.pause_depth -= 1
+        if outermost:
+            budget.started += time.monotonic() - (budget.paused_at or time.monotonic())
+            budget.paused_at = None
+
+
+@contextmanager
+def suspend_clip_job_budget() -> Iterator[None]:
+    """Hide the budget while a failure is written down.
+
+    ``store.change`` stops a job that has already used its cap. The write that
+    records that stop has to run with the cap out of the way, then the cap
+    comes back for whoever bound it.
+    """
+    token = _current.set(None)
+    try:
+        yield
+    finally:
+        _current.reset(token)
+
+
+def promote_if_budget_spent(error: BaseException) -> None:
+    """A transport timeout that lands after the cap is the cap, not another retry."""
+    if isinstance(error, JobDurationExceeded) or budget_expired():
+        raise JobDurationExceeded() from None

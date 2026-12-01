@@ -1,0 +1,48 @@
+/* Plan 2: camera / gameplay boxes on a real frame, and the 9:16 result beside them. */
+.lb { display:flex; flex-direction:column; gap:10px; margin:6px 0 14px; }
+.lb-splits { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.lb-splits span { color:#c7cad3; font-size:14px; margin-right:4px; }
+.lb-splits button { border:1px solid #626879; border-radius:6px; padding:7px 12px; color:#f5f5f8; background:#282b35; font-variant-numeric:tabular-nums; }
+.lb-splits button[aria-pressed=true] { border-color:#ff5a5f; background:#3a2427; }
+.lb-row { display:grid; grid-template-columns:minmax(0, 1fr) 150px; gap:14px; align-items:start; }
+.lb-stage { position:relative; width:100%; background:#111; border:1px solid #4b5061; border-radius:6px; overflow:hidden; touch-action:none; user-select:none; }
+.lb-stage > img { display:block; width:100%; height:100%; object-fit:fill; pointer-events:none; }
+.lb-noframe { position:absolute; inset:0; display:grid; place-items:center; color:#8b8f99; font-size:13px; }
+.lb-box { position:absolute; box-sizing:border-box; cursor:move; outline:none; }
+.lb-box b { position:absolute; left:0; top:-1px; transform:translateY(-100%); padding:1px 6px; font-size:11px; font-weight:600; color:#fff; white-space:nowrap; border-radius:3px 3px 0 0; }
+.lb-box--camera { border:2px solid #ff5a5f; background:rgba(255,90,95,.12); }
+.lb-box--camera b { background:#ff5a5f; }
+.lb-box--game { border:2px solid #5aa9ff; background:rgba(90,169,255,.08); }
+.lb-box--game b { background:#3d7fd0; top:auto; bottom:-1px; transform:translateY(100%); border-radius:0 0 3px 3px; }
+.lb-box--used { border-style:dashed; border-color:rgba(90,169,255,.7); background:none; pointer-events:none; }
+.lb-box:focus-visible { box-shadow:0 0 0 2px #fff; }
+.lb-handle { position:absolute; width:12px; height:12px; background:#fff; border:2px solid currentColor; border-radius:2px; box-sizing:border-box; }
+.lb-box--camera .lb-handle { color:#ff5a5f; }
+.lb-box--game .lb-handle { color:#5aa9ff; }
+.lb-handle--nw { left:-7px; top:-7px; cursor:nwse-resize; }
+.lb-handle--ne { right:-7px; top:-7px; cursor:nesw-resize; }
+.lb-handle--sw { left:-7px; bottom:-7px; cursor:nesw-resize; }
+.lb-handle--se { right:-7px; bottom:-7px; cursor:nwse-resize; }
+.lb-picture { position:relative; width:100%; aspect-ratio:9/16; background:#000; border:1px solid #4b5061; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; }
+.lb-part { position:relative; overflow:hidden; flex:none; }
+.lb-part + .lb-part { box-shadow:0 -1px 0 rgba(255,255,255,.08); }
+.lb-hide { position:absolute; backdrop-filter:blur(14px); }
+.lb-result .gc-muted { text-align:center; margin-top:4px; }
+.gc-caption-stage .lb-picture { position:absolute; inset:0; border:0; border-radius:0; aspect-ratio:auto; height:100%; }
+.gc-caption-stage .lb-picture ~ video { position:relative; mix-blend-mode:lighten; }
+@media (max-width:620px) { .lb-row { grid-template-columns:1fr; } .lb-result { max-width:170px; } }
+/* Editor (StudioEditor): the layout button and panel over the preview. */
+.ac-ed-layout-btn { position:absolute; z-index:6; left:12px; top:12px; }
+.ac-ed-layout { position:fixed; z-index:40; left:50%; top:64px; transform:translateX(-50%); width:min(760px, calc(100vw - 32px)); max-height:calc(100vh - 96px); overflow:auto; padding:12px 14px; background:#16181d; border:1px solid #3a3e4a; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.5); color:#f2f3f5; }
+.ac-ed-layout__head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.ac-ed-split video { position:absolute; }
+.ac-ed .ed-preview { position:relative; }
+
+/* Clip type 6 (commentary): result preview — the camera floats in a blue frame over the gameplay. */
+.lb-float { position:relative; width:100%; overflow:hidden; border-radius:8px; background:#000; }
+.lb-float > img { width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.85); }
+.lb-float__cam { position:absolute; left:4%; top:6%; width:34%; overflow:hidden; border:3px solid #128DFF; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.5); }
+.lb-float__cam img { position:absolute; max-width:none; }
+.gc-layout-icon--commentary { position:relative; }
+.gc-layout-icon--commentary i:first-child { position:absolute; top:4px; left:4px; width:11px; height:8px; border:2px solid #128DFF; background:#aaa; border-radius:2px; z-index:1; }
+.gc-layout-icon--commentary i:last-child { flex:1; background:#6e6e6e; }

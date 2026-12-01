@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "autoclip-qa-ui",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd frontend && set BACKEND_URL=http://127.0.0.1:49983&& npx vite --host 127.0.0.1 --port 3015 --strictPort"],
+      "port": 3015
+    }
+  ]
+}

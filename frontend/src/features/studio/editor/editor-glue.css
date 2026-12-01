@@ -1,0 +1,102 @@
+@import '../split-layout.css';
+/* AutoClip glue for the reference clip editor (ref/editor.css): fill the shell, host AutoClip's own panels
+   inside the dark editor panes, and size the preview frame from the stage. */
+html.in-editor .ws-main { overflow: hidden; display: flex; flex-direction: column; }
+html.in-editor .ws-main > .ac-ed { flex: 1; min-height: 0; height: auto; }
+.ac-ed { height: 100%; }
+.ac-ed .ed-top__note.ac-ed-bad { color: var(--color-danger, #ff6b6b); }
+.ac-ed button { font: inherit; border: 0; cursor: pointer; }
+.ac-ed button:disabled { cursor: default; }
+.ac-ed .ed-ib, .ac-ed .ed-btn, .ac-ed .ed-oce { border: 0; }
+.ac-ed .ed-btn.is-on { background: rgba(138, 207, 243, 0.16); color: var(--color-brand); }
+.ac-ed .ac-ed-small { height: 28px; padding: 0 10px; font-size: 12px; }
+.ac-ed .ed-ib--play { color: #000; }
+.ac-ed .ed-stage { position: relative; }
+.ac-ed .ac-ed-fit { width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; container-type: size; overflow: auto; }
+.ac-ed .ac-ed-fit:fullscreen { background: #000; }
+.ac-ed .ac-ed-frame { max-width: none; border-radius: 4px; }
+.ac-ed .ac-ed-frame.is-sel { outline: 1px solid rgba(138, 207, 243, 0.45); }
+.ac-ed .ac-ed-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--color-line); font-size: 12px; color: #f0c47a; }
+.ac-ed .ac-ed-pad { padding: 0 12px; }
+.ac-ed .ac-ed-tcinput { width: 90px; height: 24px; }
+.ac-ed .ed-tile.ac-ed-on, .ac-ed .ed-tile[aria-pressed='true'] { border-color: var(--color-brand); background: rgba(138, 207, 243, 0.12); }
+.ac-ed .ed-tile, .ac-ed .ed-card, .ac-ed .ed-list__btn, .ac-ed .ed-chips button, .ac-ed .ed-textitem { background-color: transparent; }
+.ac-ed .ed-tile { background: #161616; border: 1px solid #222; color: var(--color-ink); }
+.ac-ed .ed-list__btn, .ac-ed .ed-chips button { border: 1px solid #2a2a2a; }
+.ac-ed .ed-textitem { border: 1px solid #262626; background: #161616; }
+.ac-ed .ed-card { background: none; padding: 0; }
+.ac-ed .ac-ed-mini { padding: 6px; gap: 2px; font-size: 8px; font-weight: 700; text-align: center; overflow: hidden; }
+.ac-ed .ed-tile__emoji { line-height: 1; }
+.ac-ed .ac-ed-cut { display: grid; gap: 6px; padding: 8px 0; border-top: 1px solid var(--color-line); font-size: 12px; }
+.ac-ed .ed-right { overflow: hidden; }
+.ac-ed .ed-right__tabs button { background: none; }
+.ac-ed .ed-right__tabs button.is-on { background: #222; }
+.ac-ed .ed-sep:focus-visible { outline: 1px solid var(--color-brand); }
+/* Main track: one frame per scene from the local timeline-preview service, waveform on top. */
+.ac-ed .ac-ed-scene { top: 4px; bottom: 4px; background-size: auto 100%, cover; background-repeat: repeat-x, no-repeat; cursor: pointer; border: 1px solid rgba(255,255,255,.12); }
+.ac-ed .ac-ed-scene + .ac-ed-scene { margin-left: 0; }
+.ac-ed .ac-ed-wave { width: 100%; height: 100%; object-fit: fill; opacity: .55; mix-blend-mode: screen; }
+.ac-ed .ac-ed-trim { background: rgba(255, 255, 255, 0.85); border-radius: 3px; z-index: 2; touch-action: none; }
+.ac-ed .ed-word { border: 0; cursor: pointer; }
+.ac-ed .ed-el__h { background: rgba(255,255,255,.35); border: 0; padding: 0; touch-action: none; }
+.ac-ed .ed-playhead__knob { border: 0; padding: 0; }
+.ac-ed .ed-bm { cursor: pointer; }
+/* AutoClip panels (media library, AI edit, framing & style) inside the dark editor panes. */
+.ac-ed .ac-ed-legacy, .ac-ed .ac-ed-ai { font-size: 12px; color: var(--color-ink-soft); }
+.ac-ed .ac-ed-legacy .studio-actions, .ac-ed .ac-ed-ai .studio-actions { gap: 6px; }
+.ac-ed .ac-ed-legacy .ac-btn, .ac-ed .ac-ed-ai .ac-btn, .ac-ed .ac-ed-legacy button:not(.ed-link):not(.ws-icon-btn) { min-height: 28px; padding: 4px 10px; border-radius: 8px; background: #1c1c1c; color: var(--color-ink); font-size: 12px; }
+.ac-ed .ac-ed-legacy input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), .ac-ed .ac-ed-legacy select, .ac-ed .ac-ed-legacy textarea,
+.ac-ed .ac-ed-ai input:not([type=checkbox]) { max-width: 100%; min-width: 0; padding: 5px 8px; border: 1px solid #2a2a2a; border-radius: 6px; background: #151515; color: var(--color-ink); font: inherit; font-size: 12px; }
+.ac-ed .ac-ed-legacy .studio-media-list article { display: grid; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--color-line); }
+.ac-ed .ac-ed-legacy .studio-media-list img, .ac-ed .ac-ed-legacy .studio-media-list video { max-width: 100%; border-radius: 6px; }
+.ac-ed .ac-ed-legacy h2 { font-size: 13px; color: var(--color-ink); }
+.ac-ed .ac-ed-legacy .ac-rows, .ac-ed .ac-ed-legacy .studio-edit-panel { padding: 0; border: 0; background: none; }
+.ac-ed .ac-ed-ai .studio-prompt { margin-top: 10px; padding: 4px 4px 4px 10px; background: #151515; border-color: #2a2a2a; }
+.ac-ed .ed-pane label { color: var(--color-ink-dim); }
+@media (max-width: 1023px) {
+  html.in-editor .ws-main { overflow-y: auto; }
+  .ac-ed .ac-ed-fit { min-height: 320px; }
+  /* Plan 2: the stage grows with the fit box so the whole 9:16 frame stays visible. */
+  .ac-ed .ed-stage { min-height: 344px; }
+}
+/* The editor works full-window like the reference editor screen: no app sidebar / top bar while editing. */
+html.in-editor .ws-sidebar, html.in-editor .ws-topbar, html.in-editor .ws-mobile-header, html.in-editor .ws-tabbar { display: none !important; }
+/* Keep the desktop layout on smaller desktop windows (the reference stacks below 1024px). */
+@media (min-width: 760px) and (max-width: 1023px) {
+  .ac-ed .ed-body { grid-template-columns: 44px var(--left) 4px minmax(0, 1fr) 240px; grid-auto-rows: auto; overflow: hidden; }
+  .ac-ed .ed-rail { flex-direction: column; grid-column: auto; overflow-x: hidden; overflow-y: auto; border-right: 1px solid var(--color-line); border-bottom: 0; }
+  .ac-ed .ed-left { grid-column: auto; height: auto; border-right: 1px solid var(--color-line); }
+  .ac-ed .ed-sep { display: block; }
+  .ac-ed .ed-preview { grid-column: auto; min-height: 0; }
+  .ac-ed .ed-right { grid-column: auto; height: auto; }
+  .ac-ed .ed-top__note { display: block; }
+  .ac-ed .ed-timeline { height: 220px; }
+}
+@media (max-width: 759px) {
+  .ac-ed .ed-rail { min-height: 46px; }
+  .ac-ed .ed-preview { min-height: 380px; }
+}
+/* Transport wraps on narrow previews instead of spilling into Properties. */
+.ac-ed .ed-transport { flex-wrap: wrap; height: auto; min-height: 48px; padding: 6px 12px; row-gap: 4px; }
+.ac-ed .ed-transport > .ed-row { flex-wrap: nowrap; margin-left: auto; }
+.ac-ed .ed-preview { overflow: hidden; }
+.ac-ed .studio-caption-position, .ac-ed .studio-title-position { font-size: 10px; padding: 2px 6px; opacity: .75; }
+.ac-ed .ac-ed-legacy label { display: grid; gap: 4px; min-width: 0; }
+.ac-ed .ac-ed-legacy input[type=file] { width: 100%; }
+.ac-ed .ac-ed-legacy .studio-media-panel { min-width: 0; padding: 0; border: 0; background: none; }
+.ac-ed .ac-ed-legacy fieldset { min-width: 0; }
+
+/* Plan 3: colour looks with before/after thumbnails drawn by the exporter, and the exact-frame check. */
+.ac-ed .ac-looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 6px 0; }
+.ac-ed .ac-look { display: flex; flex-direction: column; gap: 4px; padding: 4px; border: 1px solid var(--ed-line, #2a2a33); border-radius: 8px; background: transparent; color: inherit; cursor: pointer; text-align: center; }
+.ac-ed .ac-look img, .ac-ed .ac-look__swatch { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; display: block; background: linear-gradient(135deg, #d97757, #4a7fd4); }
+.ac-ed .ac-look.is-on { border-color: var(--ed-accent, #7c3aed); box-shadow: 0 0 0 1px var(--ed-accent, #7c3aed); }
+.ac-ed .ac-look-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
+.ac-ed .ac-look-compare figure { margin: 0; }
+.ac-ed .ac-look-compare img { width: 100%; border-radius: 6px; display: block; }
+.ac-ed .ac-look-compare figcaption { font-size: 11px; opacity: .75; text-align: center; margin-top: 2px; }
+.ac-ed .ac-exact { position: absolute; inset: 12px; z-index: 30; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 10px; background: rgba(12, 12, 16, .94); }
+.ac-ed .ac-exact__head { display: flex; align-items: center; gap: 10px; }
+.ac-ed .ac-exact__head .ed-ib { margin-left: auto; }
+.ac-ed .ac-exact img { flex: 1; min-height: 0; object-fit: contain; width: 100%; }
+.ac-ed .ed-preview { position: relative; }
