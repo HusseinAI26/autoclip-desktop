@@ -147,7 +147,7 @@ export interface Draft {
   packaging?: Packaging | null
   generation_options?: GenerationOptions | null
   /** Plan 2: the camera/gameplay split chosen at generation; the editor shows and edits it. */
-  clip_layout?: "default" | "speaker" | "gaming" | "gaming_facecam" | "stream" | "stream_facecam" | null
+  clip_layout?: "default" | "speaker" | "gaming" | "gaming_facecam" | "stream" | "stream_facecam" | "commentary_cam" | null
   clip_layout_reason?: string | null
   facecam_region?: [number, number, number, number] | null
 }

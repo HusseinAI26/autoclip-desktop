@@ -626,6 +626,23 @@ def exact_frame(project_id: str, body: ExactFrameBody, db: Session = Depends(get
     return Response(data, media_type='image/jpeg', headers={'Cache-Control': 'no-store'})
 
 
+class CommentaryPlanBody(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    draft: Draft
+
+
+@router.post('/{project_id}/commentary-plan')
+def commentary_plan(project_id: str, body: CommentaryPlanBody, db: Session = Depends(get_db)):
+    """1.7.0: the floating-camera effect plan (intro, beats, focus zoom, arrow, flash) the export
+    uses, so the editor previews exactly the file. 404 for other layouts."""
+    from backend.services.studio import render
+    project_or_404(project_id, db)
+    plan = call(render.commentary_preview, project_id, body.draft)
+    if plan is None:
+        raise HTTPException(404, 'This clip does not use the Commentary layout')
+    return plan
+
+
 class LookPreviewBody(BaseModel):
     model_config = ConfigDict(extra='forbid')
     frame: str = Field(min_length=30, max_length=6_000_000)

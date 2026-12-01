@@ -159,7 +159,7 @@ export default function CreativeImport({ onImported, blocked = false, onBlocked,
   const [platforms, setPlatforms] = useState<string[]>(embedded?.platforms?.length ? embedded.platforms : initialPlatforms.current.platforms)
   // Plan 6: inside the wizard the format choice (vertical / landscape / both) decides the platforms.
   const embeddedPlatforms = embedded?.platforms?.join(',')
-  useEffect(() => { if (embedded?.platforms?.length) setPlatforms(embedded.platforms) }, [embeddedPlatforms]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (embedded?.platforms?.length) setPlatforms(embedded.platforms) }, [embeddedPlatforms])  
   const [preferences, setPreferences] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')

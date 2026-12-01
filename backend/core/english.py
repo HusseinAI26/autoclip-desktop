@@ -73,6 +73,33 @@ def translate_exact(text):
     return table.get(text) or table.get(text.strip()) or text
 
 
+@lru_cache(maxsize=1)
+def _log_pattern():
+    table, _ = _table()
+    keys = sorted((key for key in table if _HAN.search(key)), key=len, reverse=True)
+    return re.compile('|'.join(re.escape(key) for key in keys)) if keys else None
+
+
+def translate_log(text):
+    """English for a log line, also when it was built by an f-string from catalogued pieces.
+
+    Every catalogued piece may be used (even one-character ones such as the seconds unit), but the
+    result is kept only when no Chinese is left; otherwise the line stays as written."""
+    if not has_chinese(text):
+        return text
+    exact = translate_exact(text)
+    if exact is not text:
+        return exact
+    pattern = _log_pattern()
+    if pattern is None:
+        return text
+    table, _ = _table()
+    out = pattern.sub(lambda match: table[match.group(0)], text)
+    if _HAN.search(out):
+        return text
+    return re.sub(r' {2,}', ' ', out.translate(_PUNCT)).strip()
+
+
 def translate_payload(value, key=None, depth=0):
     """Translate message-like fields inside a JSON value (in place where possible)."""
     if depth > 12:
@@ -101,8 +128,8 @@ class EnglishLogFilter(logging.Filter):
 
     def filter(self, record):
         if isinstance(record.msg, str) and _HAN.search(record.msg):
-            # Whole sentences only: a half-translated log line is harder to read than either language.
-            record.msg = translate_exact(record.msg)
+            # Whole lines only: a half-translated log line is harder to read than either language.
+            record.msg = translate_log(record.msg)
         return True
 
 

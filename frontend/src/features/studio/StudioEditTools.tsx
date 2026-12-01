@@ -51,7 +51,7 @@ export default function StudioEditTools({ projectId, draft, onApply, bare, runRe
   useEffect(() => () => active.current?.abort(), [])
   useEffect(() => {
     if (runRequest) void request(signal => studioApi.oneClickEdit(projectId, draft, switches, signal))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [runRequest])
   useEffect(() => {
     active.current?.abort()

@@ -34,14 +34,15 @@ def test_plan_has_intro_pulse_focus_and_flash(tmp_path):
 
 def test_scene_graph_layers(tmp_path):
     draft = SimpleNamespace(facecam_region=(0, .4, .25, .25))
-    plan = cl.EffectPlan(total=10, intro_end=2, levels=[.5] * 100, focus=[(5, 6.6, .4, .6)], flashes=[8.0])
+    plan = cl.EffectPlan(total=10, intro_end=2, levels=[.5] * 100, focus=[(5, 6.6, .4, .6)], flashes=[8.0],
+                         beats=[{'t': 3.0, 'strength': 1., 'reason': 'punchline', 'word': 'boom'}])
     graph = cl.scene_graph(draft, plan, 0, 0., 10., 1080, 1920, (1920, 1080), tmp_path)
-    for part in ('gblur', 'alphamerge', 'sendcmd=', 'scale@pip0', "enable='between(t,8.000,8.140)'", 'sin(t*9)', '[base]'):
+    for part in ('gblur', 'alphamerge', 'sendcmd=', 'scale@pip0', "enable='gte(t,8.000)*lt(t,8.140)'", 'sin(t*9)', '[base]'):
         assert part in graph, part
-    assert (tmp_path / 'commentary-0.cmd').read_text().count('scale@pip0 w') == 101
+    assert (tmp_path / 'commentary-0.cmd').read_text().count('scale@pip0 w') == 301
     # A later scene only gets the windows that fall inside it, in its own time.
     later = cl.scene_graph(draft, plan, 1, 4., 3., 1920, 1080, (1920, 1080), tmp_path)
-    assert 'between(t,1.000,2.600)' in later and '[ifull]' not in later
+    assert 'gte(t,1.000)*lt(t,2.600)' in later and '[ifull]' not in later
 
 
 def test_studio_render_draws_commentary_in_both_formats(root, tmp_path):

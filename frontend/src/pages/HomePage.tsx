@@ -214,7 +214,7 @@ export default function HomePage({ library = false, publishing = false }: { libr
     setWizardRequest({ key: `${Date.now()}`, url: params.get('url') || '', upload: params.get('upload') === '1' })
     params.delete('newClip'); params.delete('url'); params.delete('upload')
     navigate({ pathname: location.pathname, search: params.toString() ? `?${params}` : '' }, { replace: true })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [location.search, publishing])
   useEffect(() => { if (publishing) { try { localStorage.setItem('autoclip.posts.visited', '1') } catch { /* private mode */ } } }, [publishing])
   const [howtoHidden, setHowtoHidden] = useState(() => { try { return localStorage.getItem(HOWTO_KEY) === '1' } catch { return false } })

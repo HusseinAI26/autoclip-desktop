@@ -326,6 +326,11 @@ class StockRetry(Exception):
     pass
 
 
+def commentary_cache(project_id):
+    """Where a draft's commentary effect plan is kept (shared by the export and the editor preview)."""
+    return directory(project_id) / 'metadata' / 'commentary'
+
+
 def _commentary_words(project_id):
     """Word timings of the source transcript (for the \"this / here\" focus moments), or none."""
     from backend.utils.word_timing import load_word_timing
@@ -425,8 +430,8 @@ def _encode_draft(
             if draft.clip_layout == 'commentary_cam' and draft.facecam_region:
                 from backend.services.studio import commentary_layout
                 try:
-                    commentary_plan = commentary_layout.plan_effects(
-                        video, draft, offsets, [audio.scene_duration(scene) for scene in draft.scenes],
+                    commentary_plan = commentary_layout.cached_plan(
+                        commentary_cache(project_id), video, draft, offsets, [audio.scene_duration(scene) for scene in draft.scenes],
                         _commentary_words(project_id), run=project_cancellation.run)
                 except (project_cancellation.ProjectDeleted, project_cancellation.JobStopped):
                     raise
@@ -862,3 +867,21 @@ def _encode_draft(
     finally:
         partial.unlink(missing_ok=True)
         ready.unlink(missing_ok=True)
+
+
+def commentary_preview(project_id, draft):
+    """1.7.0: the commentary effect plan the export will use, for the editor's live preview.
+
+    Same cache and the same numbers as ``_encode_draft`` (cached_plan + geometry), so the preview
+    draws exactly what the file will show. None when the draft is not a commentary clip."""
+    from backend.services.studio import commentary_layout, jobs
+    if draft.clip_layout != commentary_layout.LAYOUT or not draft.facecam_region or not draft.scenes:
+        return None
+    video = jobs.source(project_id)
+    info = _probe(video)
+    w, h = canvas.dimensions(draft, info)
+    offsets = _output_offsets(draft)
+    durations = [audio.scene_duration(scene) for scene in draft.scenes]
+    plan = commentary_layout.cached_plan(commentary_cache(project_id), video, draft, offsets, durations,
+                                         _commentary_words(project_id))
+    return commentary_layout.to_dict(plan, draft, w, h, (info.get('width'), info.get('height')), offsets)

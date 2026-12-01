@@ -57,7 +57,7 @@ export default function HookStylePanel({ enabled, onEnabled, value, onChange, fr
       }
     }, 400)
     return () => { gone = true; window.clearTimeout(timer); urls.forEach(url => URL.revokeObjectURL(url)); setTiles({}) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [enabled, frame, value.hook_color, value.hook_plate])
 
   return <section className="gc-hook" aria-label={t('Hook text on the video')}>

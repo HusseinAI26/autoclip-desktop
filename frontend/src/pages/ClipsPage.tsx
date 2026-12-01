@@ -61,7 +61,7 @@ export default function ClipsPage() {
     if (params.get('newClip') !== '1') return
     setWizard({ key: `${Date.now()}`, url: params.get('url') || '', upload: params.get('upload') === '1' })
     navigate({ pathname: '/clips', search: '' }, { replace: true })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [location.search])
 
   const sets = useMemo(() => [...(projects || [])]
@@ -80,7 +80,7 @@ export default function ClipsPage() {
       ]).then(([clips, posted]) => { if (live) setFacts(map => ({ ...map, [set.id]: { clips, posted } })) })
     }
     return () => { live = false }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [ids])
   const info = summary(sets, facts)
   const openSet = (project: Project) => navigate(clipSetPath(project.id))

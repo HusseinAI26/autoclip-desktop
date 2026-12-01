@@ -7,6 +7,7 @@ import type { ImportReadiness } from './importReadiness'
 import { probeConfig } from './transcriptionRecovery'
 import { Draft, Workspace, RenderJob, Language, CandidateList, ImportOptions, Goal, AnalysisMode, AnalysisPreferences, SubtitleCue, FramingStatus, AutoFrameResult, PlatformStrategySummary, OutputVariant, PostCopy } from './types'
 import { noteWorkspaceCompletion } from './noticeRuntime'
+import type { CommentaryPlan } from './commentaryPlan'
 import { effectiveSubtitles } from './subtitleState'
 export type OriginalityCheck = { id: string; ok: boolean; title: string; detail: string }
 export type OriginalityReport = { level: 'good' | 'check' | 'risky'; passed: number; total: number; checks: OriginalityCheck[]; rules: { youtube: string; meta: string } }
@@ -47,6 +48,9 @@ export const studioApi = {
   saveAnalysisPreferences: (body: AnalysisPreferences): Promise<AnalysisPreferences> => observeStudioOperation('studio_analysis_preferences', () => api.put('/studio/analysis-preferences', body), undefined, { analysis_mode: body.analysis_mode, allow_visual_screening: body.allow_visual_screening }),
   source: (pid: string) => `${api.defaults.baseURL}/studio/${pid}/source`,
   sourceFrame: (pid: string, time: number, look?: string) => `${api.defaults.baseURL}/studio/${pid}/source-frame?t=${Math.max(0, Math.round(time * 10) / 10)}${look ? '&look=' + look : ''}`,
+  /** 1.7.0: the Commentary effect plan the export uses (preview = file). */
+  commentaryPlan: (pid: string, draft: Draft): Promise<CommentaryPlan> =>
+    api.post(`/studio/${pid}/commentary-plan`, { draft }, { timeout: 180000 }),
   // Plan 3: the current moment rendered by the export engine (preview = file).
   exactFrame: (pid: string, draft: Draft, t: number): Promise<Blob> =>
     api.post(`/studio/${pid}/exact-frame`, { draft, t }, { responseType: 'blob', timeout: 120000 }),

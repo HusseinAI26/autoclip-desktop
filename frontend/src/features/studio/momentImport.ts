@@ -86,7 +86,7 @@ function labeledFields(block: string): Record<string, string> {
   const fields: Record<string, string> = {}
   let active: 'title' | 'description' | 'start' | 'end' | 'timeframe' | undefined
   for (const rawLine of block.split(/\r?\n/)) {
-    const line = rawLine.replace(/[\*`]/g, '').replace(/^\s*(?:[-*+]\s+|>\s*)/, '').trim()
+    const line = rawLine.replace(/[*`]/g, '').replace(/^\s*(?:[-*+]\s+|>\s*)/, '').trim()
     if (!line || /^[-*_]{3,}$/.test(line)) continue
     const match = /^([^:=：]{1,32})\s*[:=：]\s*(.*)$/.exec(line)
     if (match) {
@@ -131,7 +131,7 @@ function lineMoments(text: string): ImportedMoment[] | null {
   const lines = text.split('\n').map(line => line.trim()).filter(line => line && !/^[-*_]{3,}$/.test(line) && !/^\s*\|/.test(line))
   if (!lines.length) return null
   const labeled = lines.some(line => {
-    const match = /^([^:=：]{1,32})\s*[:=：]/.exec(line.replace(/^\s*(?:[-*+]\s+|>\s*)/, '').replace(/[\*`]/g, ''))
+    const match = /^([^:=：]{1,32})\s*[:=：]/.exec(line.replace(/^\s*(?:[-*+]\s+|>\s*)/, '').replace(/[*`]/g, ''))
     return !!match && !!aliases[keyOf(match[1])]
   })
   if (labeled || /^\s{0,3}#{1,6}\s/m.test(text)) return null
@@ -190,7 +190,7 @@ export function parseMomentList(text: string, fileName = ''): ImportedMoment[] {
     try { return validateDuplicates(text.split(/\r?\n/).filter(Boolean).flatMap(line => objectMoments(JSON.parse(line)))) }
     catch { return [] }
   }
-  if (extension === 'json' || /^[\[{]/.test(trimmed)) {
+  if (extension === 'json' || /^[[{]/.test(trimmed)) {
     try { const result = objectMoments(JSON.parse(trimmed)); if (result.length) return validateDuplicates(result) } catch { /* Try text formats below. */ }
   }
   if (['csv', 'tsv'].includes(extension || '')) return validateDuplicates(delimitedMoments(trimmed))

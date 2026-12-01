@@ -60,8 +60,8 @@ export function parseColorInput(value: string, format: ColorFormat): string | nu
     if (parts.some(part => part < 0 || part > 255)) return null
     return rgbToHex(parts as unknown as RGB)
   }
-  let [h, second, third] = parts
-  h = ((h % 360) + 360) % 360
+  const [rawHue, second, third] = parts
+  const h = ((rawHue % 360) + 360) % 360
   if (second < 0 || second > 100 || third < 0 || third > 100) return null
   const s = second / 100
   const v = format === 'HSV' ? third / 100 : (third / 100) + s * Math.min(third / 100, 1 - third / 100)

@@ -3175,5 +3175,7 @@
   "I own this video or have permission to use it (for example my own stream or a video licensed to me).": "I own this video or have permission to use it (for example my own stream or a video licensed to me).",
   "This is not an AutoClip licence key.": "This is not an AutoClip licence key.",
   "This licence key has expired.": "This licence key has expired.",
-  "This build has no licence key set up.": "This build has no licence key set up."
+  "This build has no licence key set up.": "This build has no licence key set up.",
+  "The live effects preview is not available; the exported file still has them.": "The live effects preview is not available; the exported file still has them.",
+  "Live effects": "Live effects"
 }

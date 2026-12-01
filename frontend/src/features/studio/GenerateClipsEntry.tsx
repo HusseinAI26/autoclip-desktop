@@ -117,7 +117,7 @@ export default function GenerateClipsEntry({ showTrigger = true, openRequest = n
         : Promise.resolve(apply(null, null, undefined, t('Drag the red box onto the facecam.'), null))
     request.catch(() => { if (live) setLayout({ status: 'error', frame: metadata.thumbnail ?? null, note: t('Automatic camera detection is unavailable. Drag the red box onto the facecam.'), key }) })
     return () => { live = false }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [cameraType, metadata])
   const flight = useRef<AbortController | null>(null)
   const revision = useRef(0)
@@ -138,7 +138,7 @@ export default function GenerateClipsEntry({ showTrigger = true, openRequest = n
     setKind(openRequest.upload ? 'file' : 'link')
     setUrl(openRequest.url || '')
     setOpen(true)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [openRequest?.key])
   const inspect = async () => {
     if (current.current) return

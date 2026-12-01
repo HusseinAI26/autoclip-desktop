@@ -127,6 +127,148 @@ def box_from_edges(gx, gy, face, *, reach=.35):
     return int(left), int(top), int(right + (0 if right == W else 1)), int(bottom + (0 if bottom == H else 1))
 
 
+STRIP = 12  # px (at WIDTH) on each side of a candidate camera side when comparing motion
+QUIET = .6  # inside a camera side, motion must be below this share of the motion outside
+GAP = 8.  # ... and at least this many grey levels lower
+
+
+def _side_contrast(spread, side, pos, lo, hi):
+    """(outside, inside) mean temporal spread in strips beside one side of a box.
+
+    side: 'left' | 'right' | 'top' | 'bottom'; pos: the side's coordinate; lo..hi: its extent.
+    """
+    H, W = spread.shape
+    lo, hi = max(0, int(lo)), int(hi)
+    pos = int(pos)
+    if side in ('left', 'right'):
+        hi = min(H, hi)
+        out_a, out_b = (pos - STRIP, pos) if side == 'left' else (pos, pos + STRIP)
+        in_a, in_b = (pos, pos + STRIP) if side == 'left' else (pos - STRIP, pos)
+        get = lambda a, b: spread[lo:hi, max(0, a):min(W, b)]  # noqa: E731
+    else:
+        hi = min(W, hi)
+        out_a, out_b = (pos - STRIP, pos) if side == 'top' else (pos, pos + STRIP)
+        in_a, in_b = (pos, pos + STRIP) if side == 'top' else (pos - STRIP, pos)
+        get = lambda a, b: spread[max(0, a):min(H, b), lo:hi]  # noqa: E731
+    outside, inside = get(out_a, out_b), get(in_a, in_b)
+    if hi <= lo or outside.size == 0 or inside.size == 0:
+        return None
+    return float(outside.mean()), float(inside.mean())
+
+
+def box_from_motion(spread, face, *, rounds=3):
+    """Grow the camera box from the face to where the moving gameplay starts.
+
+    A frameless camera has no border line, but the room behind the streamer barely changes while
+    the gameplay around it changes all the time. ``spread``: per-pixel grey-level standard
+    deviation over the samples (H, W). Each side moves to the position, within reach of a
+    face-sized first guess, where the motion steps up most sharply from inside to outside. A side
+    with no such step snaps to the frame edge when the camera is near it. Returns
+    ((left, top, right, bottom), sides_found) or None.
+    """
+    H, W = spread.shape
+    fx, fy, fw, fh = face
+    # First guess (the usual webcam shape): 3 face heights tall, 16:10, face 42% down.
+    bh = min(H * .6, fh * 3.)
+    bw = min(W * .5, bh * 1.6)
+    cx = fx + fw / 2
+    box = [cx - bw / 2, fy + fh / 2 - bh * .42, cx + bw / 2, fy + fh / 2 + bh * .58]
+    found = {}
+    for _ in range(rounds):
+        left, top, right, bottom = box
+        width, height = right - left, bottom - top
+        new = list(box)
+        for index, side in enumerate(('left', 'top', 'right', 'bottom')):
+            vertical = side in ('left', 'right')
+            limit = W if vertical else H
+            if side == 'left':
+                span = range(max(1, int(left - width * .6)), int(fx) - 1)
+            elif side == 'right':
+                span = range(int(fx + fw) + 1, min(W - 1, int(right + width * .6)))
+            elif side == 'top':
+                span = range(max(1, int(top - height * .6)), int(fy) - 1)
+            else:
+                span = range(int(fy + fh) + 1, min(H - 1, int(bottom + height * .6)))
+            extent = (top + height * .1, bottom - height * .1) if vertical else (left + width * .1, right - width * .1)
+            steps = []
+            for pos in span:
+                pair = _side_contrast(spread, side, pos, *extent)
+                if pair is None:
+                    continue
+                outside, inside = pair
+                if inside < outside * QUIET and outside - inside >= GAP:
+                    steps.append((outside - inside, pos))
+            # The sharpest step wins (measured: the outermost clear step jumps to HUD lines).
+            best = max(steps) if steps else None
+            if best is not None:
+                new[index] = best[1]
+                found[side] = round(best[0], 1)
+            else:
+                found.pop(side, None)
+                edge = 0 if side in ('left', 'top') else limit
+                guess = box[index]
+                # No motion step: the camera runs to the frame edge when it is close to it.
+                if abs(guess - edge) <= limit * .12 or (
+                        side in ('left', 'top') and guess <= 0) or (side in ('right', 'bottom') and guess >= limit):
+                    new[index] = edge
+        new = [max(0., new[0]), max(0., new[1]), min(float(W), new[2]), min(float(H), new[3])]
+        if new == box:
+            break
+        box = new
+    left, top, right, bottom = box
+    # The face must be inside, and a camera never covers most of the frame.
+    if not (left <= fx and top <= fy and right >= fx + fw and bottom >= fy + fh):
+        return None
+    if (right - left) * (bottom - top) > W * H * .5 or right - left < fw * 1.3 or bottom - top < fh * 1.3:
+        return None
+    return (int(left), int(top), int(right), int(bottom)), found
+
+
+def motion_fit(spread, box):
+    """How well a box separates calm inside from busy outside: mean step over its inner sides (grey levels).
+
+    Sides on the frame edge are skipped; a box with no inner side scores 0.
+    """
+    H, W = spread.shape
+    left, top, right, bottom = box
+    steps = []
+    for side, pos, lo, hi, edge in (('left', left, top, bottom, 0), ('right', right, top, bottom, W),
+                                    ('top', top, left, right, 0), ('bottom', bottom, left, right, H)):
+        if abs(pos - edge) <= 2:
+            continue
+        pair = _side_contrast(spread, side, pos, lo + (hi - lo) * .1, hi - (hi - lo) * .1)
+        if pair:
+            steps.append(pair[0] - pair[1])
+    return sum(steps) / len(steps) if steps else 0.
+
+
+def choose_box(gx, gy, spread, face):
+    """The camera box from border lines or from the calm-room / busy-gameplay step: (box, method)."""
+    edges = box_from_edges(gx, gy, face)
+    moved = box_from_motion(spread, face)
+    motion = moved[0] if moved else None
+    if edges is None:
+        return motion, 'motion_step' if motion else None
+    if motion is None:
+        return edges, 'fixed_edges'
+    # Each method can stop short: a curtain line inside the room (edges) or a second streamer
+    # moving inside the camera (motion). The union of their sides is the third candidate.
+    union = (min(edges[0], motion[0]), min(edges[1], motion[1]), max(edges[2], motion[2]), max(edges[3], motion[3]))
+    H, W = spread.shape
+    fits = {'fixed_edges': motion_fit(spread, edges), 'motion_step': motion_fit(spread, motion)}
+    if (union[2] - union[0]) * (union[3] - union[1]) <= W * H * .35:
+        fits['edges_motion'] = motion_fit(spread, union)
+    boxes = {'fixed_edges': edges, 'motion_step': motion, 'edges_motion': union}
+    logger.debug('facecam candidates %s', {k: (boxes[k], round(v, 1)) for k, v in fits.items()})
+    # A line inside the room gives a border with calm on both sides; the real camera side has busy
+    # gameplay outside. The border box stays unless another separates them clearly better.
+    edge_fit = fits['fixed_edges']
+    challenger = max((k for k in fits if k != 'fixed_edges'), key=fits.get)
+    if fits[challenger] >= GAP and fits[challenger] > edge_fit * 1.5 + 2:
+        return boxes[challenger], challenger
+    return edges, 'fixed_edges'
+
+
 def repeated_face(faces_per_frame, W, H, *, max_width=.2):
     """The small face that appears at one place in most samples: (x, y, w, h) pixels."""
     flat = [(i, f) for i, faces in enumerate(faces_per_frame) for f in faces if f[2] <= W * max_width]
@@ -217,8 +359,8 @@ def detect(video: Path, duration: float, *, start=0., end=None) -> dict[str, Any
         if face is None:
             return None
         greys = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for _, f in frames]
-        box = box_from_edges(*persistence(greys)[:2], face)
-        method = 'fixed_edges'
+        gx, gy, spread = persistence(greys)
+        box, method = choose_box(gx, gy, spread, face)
         if box is None:
             # No visible border: a generous box around the repeated face.
             fx, fy, fw, fh = face

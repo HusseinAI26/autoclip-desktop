@@ -39,6 +39,8 @@ import { timelineMap, timelineSeek as timelineSeekAt } from './timelineMap'
 import MediaLibraryPanel from './MediaLibraryPanel'
 import MediaLayerPreview from './MediaLayerPreview'
 import { LayoutPanel, SplitVideo, editorSplit } from './editor/SplitStage'
+import { CommentaryStage, useCommentaryPlan } from './editor/CommentaryStage'
+import { beatSummary } from './commentaryPlan'
 import WipePreview, { wipeAt } from './WipePreview'
 import { TextLayerPreview } from './TextLayerPanel'
 import { publishTitleOnly } from './clipGroups'
@@ -183,7 +185,7 @@ function Editor({ projectId, draftId }: { projectId: string; draftId: string }) 
       if (state.status === 'idle' && state.recommended) void preparePreview()
     }).catch(() => undefined)
     return () => { cancelled = true }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+   
   }, [projectId])
   const preparePreview = async () => {
     setSourcePreview({status:'queued'})
@@ -273,7 +275,7 @@ function Editor({ projectId, draftId }: { projectId: string; draftId: string }) 
   }
   useEffect(() => {
     if (tab === 'Effects') setLookAt(Math.round((scene?.start ?? 0) + Math.min(2, Math.max(0, currentTime - (scene?.start ?? 0)))))
-  }, [tab, scene?.id])  // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tab, scene?.id])   
   const togglePlay = () => {
     const player = video.current
     if (!player) return
@@ -487,7 +489,7 @@ function Editor({ projectId, draftId }: { projectId: string; draftId: string }) 
   useEffect(() => { if (['Media', 'B-roll', 'Brand', 'Sounds'].includes(tab)) setMediaOpen(true) }, [tab])
   useEffect(() => {
     if (tab === 'Captions' && draft && !captionFonts.length) void studioApi.captionFonts?.().then(setCaptionFonts).catch(() => {})
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [tab])
   useEffect(() => {
     if (!after.current || !currentJob) return
@@ -497,7 +499,7 @@ function Editor({ projectId, draftId }: { projectId: string; draftId: string }) 
     after.current = ''
     if (what === 'post') navigate(`/project/${projectId}/publish/studio-${currentJob.job_id}`)
     else void downloadJob(currentJob.job_id)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [currentJob?.job_id, currentJob?.status])
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -518,6 +520,9 @@ function Editor({ projectId, draftId }: { projectId: string; draftId: string }) 
     return () => window.removeEventListener('keydown', onKey)
   })
 
+  // 1.7.0: Commentary clips preview their floating camera, beats, zoom, arrow and flash from the export's plan.
+  const commentary = useCommentaryPlan(projectId, draft, !showRendered)
+
   if (!draft) return <div className="ws-page">
     <h1 className="ws-h1">{loading ? t('Opening your edit…') : t('Your edit couldn’t be opened')}</h1>
     {!loading && <p className="ws-sub" role="alert">{loadError || t("Draft missing or removed")}</p>}
@@ -536,6 +541,7 @@ function Editor({ projectId, draftId }: { projectId: string; draftId: string }) 
   const generation = draft.generation_options
   // Plan 2: Stream / Gaming clips preview their camera/gameplay split exactly like the file.
   const split = editorSplit(draft, srcSize)
+  const commentaryPlan = !split && !showRendered ? commentary.plan : null
   // Plan 3: template (packaging) clips are restyled the same way; a styled caption replaces the template's.
   const positionedCaptions = !!generation &&
     (generation.caption_style_configured || generation.processing_configured || generation.caption_position != null || generation.clip_type === 'stream')
@@ -861,6 +867,9 @@ function Editor({ projectId, draftId }: { projectId: string; draftId: string }) 
           {t('Layout')} · {Math.round(split.share * 100)}/{100 - Math.round(split.share * 100)}</button>}
         {split && layoutOpen && !showRendered && <LayoutPanel projectId={projectId} draft={draft} time={currentTime} source={srcSize}
           onPatch={patch} onClose={() => setLayoutOpen(false)} />}
+        {commentaryPlan && <span className="ac-ed-commentary-chip" role="status" title={commentaryPlan.beats.map(b => `${b.t.toFixed(1)} s ${b.reason}${b.word ? ' “' + b.word + '”' : ''}`).join('\n')}>
+          {t('Live effects')} · {beatSummary(commentaryPlan)}</span>}
+        {!split && !showRendered && commentary.error && <span className="ac-ed-commentary-chip" role="status">{commentary.error}</span>}
         <div className="ed-stage">
           <div ref={viewport} className="ac-ed-fit">
             <div className={`studio-video-frame studio-video-frame--sized ac-ed-frame${sel === 'main' ? ' is-sel' : ''}`} role="application" aria-label={t('Preview canvas')} style={{
@@ -868,12 +877,13 @@ function Editor({ projectId, draftId }: { projectId: string; draftId: string }) 
               backgroundColor: background, isolation: 'isolate', aspectRatio: canvasRatio ?? ratio,
               width: `min(100cqw, calc(100cqh * ${ratio}))`,
             }}>
-          {!showRendered && draft.layout === 'blur' && !split && <BlurBackdrop src={editableSource} time={currentTime} />}
+          {!showRendered && draft.layout === 'blur' && !split && !commentaryPlan && <BlurBackdrop src={editableSource} time={currentTime} />}
           {!showRendered && split && <SplitVideo src={editableSource} time={currentTime} playing={playing} plan={split} region={split.region} filter={sourceFilter} />}
+          {commentaryPlan && <CommentaryStage src={editableSource} media={video} draft={draft} selected={selected} playing={playing} time={currentTime} filter={sourceFilter} plan={commentaryPlan} />}
           <video ref={video} preload="metadata" playsInline muted={muted} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setPlaybackError(true)} onLoadedData={() => setPlaybackError(false)} src={showRendered && previewUrl ? previewUrl : editableSource} style={{
             transform: showRendered ? undefined : pictureTransform,
             filter: showRendered ? undefined : sourceFilter,
-            opacity: showRendered ? 1 : split ? 0 : scene?.video_opacity ?? 1,
+            opacity: showRendered ? 1 : split || commentaryPlan ? 0 : scene?.video_opacity ?? 1,
             mixBlendMode: showRendered ? 'normal' : scene?.video_blend ?? 'normal',
             objectFit: showRendered || draft.layout !== 'crop' || frameModeAt(scene, currentTime) === 'fit' ? 'contain' : 'cover',
             objectPosition: `${crop * 100}% 50%`,

@@ -46,3 +46,6 @@
 .gc-layout-icon--commentary { position:relative; }
 .gc-layout-icon--commentary i:first-child { position:absolute; top:4px; left:4px; width:11px; height:8px; border:2px solid #128DFF; background:#aaa; border-radius:2px; z-index:1; }
 .gc-layout-icon--commentary i:last-child { flex:1; background:#6e6e6e; }
+
+/* 1.7.0: live Commentary effects chip (outside the picture: the frame shows only what the file shows). */
+.ac-ed-commentary-chip { position:absolute; z-index:6; left:12px; top:12px; max-width:calc(100% - 24px); padding:4px 10px; border-radius:999px; background:rgba(18,141,255,.16); border:1px solid rgba(18,141,255,.5); color:#cfe6ff; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
