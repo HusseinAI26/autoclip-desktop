@@ -10,8 +10,14 @@ from backend.services.studio.packaging_render import positioned_caption_events
 from backend.tests.test_studio import root, source  # noqa: F401
 
 
+@pytest.mark.parametrize('encoder', ['machine', 'x264'])
 @pytest.mark.parametrize('mode', ['karaoke', 'word_pop'])
-def test_manual_word_timing_renders_highlight_at_each_clock_position(root, source, mode):
+def test_manual_word_timing_renders_highlight_at_each_clock_position(root, source, mode, encoder, monkeypatch):
+    # 1.7.0: on libx264 the karaoke word kept a pink tint for 4 frames after its highlight (chroma
+    # quantisation on thin white letters). It depended on which encoder an earlier test left chosen;
+    # both encoders are now checked on purpose, with the same strict any-pixel rule.
+    if encoder == 'x264':
+        monkeypatch.setenv('AUTOCLIP_VIDEO_ENCODER', 'x264')
     text = 'أهلاً AutoClip اليوم'
     words = [{'start': start, 'end': start + .12, 'text': token}
              for start, token in zip([.12, .39, .69], text.split())]

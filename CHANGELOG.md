@@ -4,6 +4,19 @@
 
 _（本周尚无改动）_
 
+## [1.7.0] - 2026-12-01
+
+### 1.7.0 — six improvements (researched first: outputs/AutoClip-1.7.0/research.md)
+- Facecam auto-detection finds frameless corner cameras. Besides border lines, it now looks for where the calm room behind the streamer meets the moving gameplay (sides with no step snap to the frame edge), and keeps whichever box separates the two best. On the CS2 stream (YouTube mpGcQm8r53U) the camera box went from IoU 0.46 (it picked a curtain inside the room) to 0.99; both GTA stream samples stay at 0.98.
+- Commentary clips preview live in the editor: the full-camera intro, the floating camera in its blue #128DFF frame, the beats, the push-in with the red arrow and the red flash play over the video while you edit. The preview reads the same effect plan the export uses (POST /studio/{project}/commentary-plan, cached per cut), so it shows what the file will show.
+- The camera no longer wobbles with every loudness change. It beats on moments that hold the viewer: the stressed word or punchline the configured text model picks, laughs, and the 2–3 strongest reaction peaks. Each beat has a reason, listed in the editor ("Live effects · 1 punchline · 2 reaction · AI picked the words").
+- Focus words (zoom + arrow) are picked by the configured model (point / emphasis / punchline, matched back to the word by its number, Arabic and Russian normalised). Without a model, or on a bad answer, the English/Russian/Arabic word lists plus numbers, shouts and laughs are used.
+- Developer logs: the last 1,173 Chinese log messages now come out in English (catalogue + whole-line translation of f-string logs; a line is only changed when no Chinese is left). `scripts/untranslated_logs.py` lists any new one and a test keeps the list empty. Prompts are untouched.
+- GitHub CI works again: the old workflow called files that are not in this repository and failed before starting. The new one runs lint, types, the 927 frontend tests and the build, and the backend tests that need only ffmpeg, on Linux.
+- The "flaky" karaoke caption test was a real colour bug. On the libx264 path (used when there is no working hardware encoder), a highlighted word kept a pink tint on its thin letters for about 4 frames after its highlight ended. libx264 now gives colour more bits (`-chromaoffset -4`, about 16 % larger files on that path only). The test checks both encoders on purpose, with the same strict rule. Its "flakiness" came from another test leaving the hardware encoder marked broken, and that test now cleans up after itself.
+- After an update, an export no longer reuses a file made by the older version (the render reuse key now includes the app version). Found in window QA: a commentary clip came out without its new effects.
+- The "Live effects" note sits above the video instead of on the camera corner, and on short windows the editor video shrinks so its bottom and the play controls stay visible.
+
 ## [1.6.9] - 2026-12-01
 
 ### Plan 8 — ready to sell

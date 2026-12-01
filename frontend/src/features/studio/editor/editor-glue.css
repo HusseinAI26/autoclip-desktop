@@ -71,6 +71,9 @@ html.in-editor .ws-sidebar, html.in-editor .ws-topbar, html.in-editor .ws-mobile
   .ac-ed .ed-right { grid-column: auto; height: auto; }
   .ac-ed .ed-top__note { display: block; }
   .ac-ed .ed-timeline { height: 220px; }
+  /* 1.7.0 QA: on short desktop windows the stage shrinks (the fit box keeps the whole frame) so the
+     play controls and the "Live effects" row stay visible instead of being cut off. */
+  .ac-ed .ed-stage, .ac-ed .ac-ed-fit { min-height: 0; }
 }
 @media (max-width: 759px) {
   .ac-ed .ed-rail { min-height: 46px; }

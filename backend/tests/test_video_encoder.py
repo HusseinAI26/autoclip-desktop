@@ -7,7 +7,7 @@ from backend.services import video_encoder as v
 def test_bitrate_scales_with_the_frame_and_software_keeps_crf():
     hd = v.h264_args(1080, 1920, 'h264_videotoolbox')
     assert hd[:2] == ['-c:v', 'h264_videotoolbox'] and hd[hd.index('-b:v') + 1] == str(int(1080 * 1920 * 30 * 0.13))
-    assert v.h264_args(1080, 1920, 'libx264') == ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p']
+    assert v.h264_args(1080, 1920, 'libx264') == ['-c:v', 'libx264', '-preset', 'veryfast', '-chromaoffset', '-4', '-crf', '20', '-pix_fmt', 'yuv420p']
 
 
 def test_forcing_software_skips_the_probe(monkeypatch):
@@ -85,7 +85,7 @@ def test_probe_covers_nvenc_qsv_amf_and_videotoolbox_then_libx264(monkeypatch):
 def test_a_probe_oserror_is_a_miss_and_software_args_stay_veryfast(monkeypatch):
     monkeypatch.setattr(subprocess, 'run', lambda *_args, **_kwargs: (_ for _ in ()).throw(OSError('device node')))
     assert v._works('ffmpeg', 'h264_nvenc') is False
-    assert v.h264_args(64, 64, 'libx264') == ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p']
+    assert v.h264_args(64, 64, 'libx264') == ['-c:v', 'libx264', '-preset', 'veryfast', '-chromaoffset', '-4', '-crf', '20', '-pix_fmt', 'yuv420p']
 
 
 def test_each_hardware_encoder_falls_back_to_libx264_veryfast(monkeypatch):
@@ -103,7 +103,7 @@ def test_each_hardware_encoder_falls_back_to_libx264_veryfast(monkeypatch):
 
         assert v.run_with_fallback(lambda encoder: v.h264_args(320, 568, encoder), run).returncode == 0
         assert calls[0][1] == name
-        assert calls[-1][1:6] == ['libx264', '-preset', 'veryfast', '-crf', '20']
+        assert calls[-1][1:8] == ['libx264', '-preset', 'veryfast', '-chromaoffset', '-4', '-crf', '20']
 
 
 def test_a_stalled_hardware_encoder_falls_back_and_a_bad_input_does_not_disable_it(monkeypatch):

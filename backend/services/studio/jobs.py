@@ -272,7 +272,10 @@ def _render_signature(project_id, draft, render_kwargs):
         source_key = [video.name, stat.st_size, int(stat.st_mtime)]
         body = {key: value for key, value in draft.model_dump(mode='json').items() if key not in _SIGNATURE_IGNORED}
         kwargs = {key: value for key, value in render_kwargs.items() if key != 'features'}
-        payload = json.dumps({'v': 1, 'draft': body, 'kwargs': kwargs, 'source': source_key}, sort_keys=True, default=str)
+        # 1.7.0 QA: the renderer itself is part of the pixels. Without the app version an update
+        # reused a file made by the old renderer (a commentary clip came out without its new effects).
+        from backend import __version__ as renderer
+        payload = json.dumps({'v': 1, 'renderer': renderer, 'draft': body, 'kwargs': kwargs, 'source': source_key}, sort_keys=True, default=str)
     except Exception:  # noqa: BLE001 - no signature only means no reuse; the render itself goes on
         return None
     return hashlib.sha256(payload.encode('utf-8')).hexdigest()[:32]

@@ -281,7 +281,9 @@ def test_cover_generation_logs_redact_key_shaped_model(
     # Only diagnostics are redacted; the provider still receives the selected model.
     assert len(session.calls) == 1
     assert session.calls[0][2]["json"]["model"] == model
-    assert "封面生图 provider=openai" in caplog.text
+    # 1.7.0: the log may already be in English (english.EnglishLogFilter, installed by other tests).
+    from backend.core.english import translate_log
+    assert any(text in caplog.text for text in ("封面生图 provider=openai", translate_log("封面生图 provider=openai")))
     assert model not in caplog.text
     assert f"model={expected_model}" in caplog.text
 

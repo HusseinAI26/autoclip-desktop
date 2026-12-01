@@ -79,8 +79,10 @@ def test_sentry_initializes_without_catalog(unavailable_catalog, monkeypatch, tm
     monkeypatch.setattr(sentry_sdk, 'init', lambda **options: None)
     with caplog.at_level(logging.INFO):
         assert sentry_setup.init_sentry('desktop') is True
-    assert 'Sentry 已启用' in caplog.text
-    assert 'Sentry 初始化失败' not in caplog.text
+    # 1.7.0: the log may already be in English (english.EnglishLogFilter, installed by other tests).
+    from backend.core.english import translate_log
+    assert any(text in caplog.text for text in ('Sentry 已启用', translate_log('Sentry 已启用 (backend)').split(' (')[0]))
+    assert not any(text in caplog.text for text in ('Sentry 初始化失败', translate_log('Sentry 初始化失败: x').split(':')[0]))
 
 
 @pytest.mark.parametrize('contents', ['{', '[]', '\udcff'])

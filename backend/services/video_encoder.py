@@ -17,6 +17,9 @@ import threading
 logger = logging.getLogger(__name__)
 
 SOFTWARE = 'libx264'
+# 1.7.0: more bits for colour. At the default offset a karaoke word kept a pink tint on its thin
+# letters for several frames after its highlight ended (white text, yuv420). Costs ~16 % size, libx264 only.
+X264_CHROMA = ('-chromaoffset', '-4')
 _lock = threading.Lock()
 _chosen: str | None = None
 _broken: set[str] = set()
@@ -81,12 +84,12 @@ def _args(name: str, width: int, height: int, *, rate: int | None = None) -> lis
     if rate is None:
         rate = _bitrate(width, height)
         vbr = ['-b:v', str(rate), '-maxrate', str(int(rate * 1.5)), '-bufsize', str(rate * 2)]
-        software = ['-c:v', SOFTWARE, '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p']
+        software = ['-c:v', SOFTWARE, '-preset', 'veryfast', *X264_CHROMA, '-crf', '20', '-pix_fmt', 'yuv420p']
     else:
         # Cap and target are the same so a flat Street frame cannot drift above the band,
         # and ABR (not CRF) keeps a two-minute clip from collapsing into a tiny file.
         vbr = ['-b:v', str(rate), '-maxrate', str(rate), '-bufsize', str(rate * 2)]
-        software = ['-c:v', SOFTWARE, '-preset', 'veryfast', *vbr, '-pix_fmt', 'yuv420p']
+        software = ['-c:v', SOFTWARE, '-preset', 'veryfast', *X264_CHROMA, *vbr, '-pix_fmt', 'yuv420p']
     if name == 'h264_videotoolbox':
         return ['-c:v', name, *vbr, '-profile:v', 'high', '-pix_fmt', 'yuv420p']
     if name == 'h264_nvenc':
@@ -149,7 +152,7 @@ def quality_args(width: int, height: int, quality: str = 'standard', name: str |
     rate = int(_bitrate(width, height, fps) * factor)
     vbr = ['-b:v', str(rate), '-maxrate', str(int(rate * 1.5)), '-bufsize', str(rate * 2)]
     if name == SOFTWARE:
-        return ['-c:v', SOFTWARE, '-preset', 'veryfast', '-crf', crf, '-pix_fmt', 'yuv420p']
+        return ['-c:v', SOFTWARE, '-preset', 'veryfast', *X264_CHROMA, '-crf', crf, '-pix_fmt', 'yuv420p']
     if name == 'h264_nvenc':
         return ['-c:v', name, '-preset', 'p4', '-rc', 'vbr', '-cq', cq, *vbr, '-pix_fmt', 'yuv420p']
     if name == 'h264_qsv':
@@ -213,7 +216,7 @@ def portable(cmd: list, encoders: set[str] | None = None) -> list:
     out, crf, i = [], None, 0
     while i < len(args):
         part = args[i]
-        if part in ('-preset', '-tune', '-x264-params', '-x264opts', '-profile:v') and i + 1 < len(args):
+        if part in ('-preset', '-tune', '-x264-params', '-x264opts', '-profile:v', '-chromaoffset') and i + 1 < len(args):
             i += 2
             continue
         if part == '-crf' and i + 1 < len(args):

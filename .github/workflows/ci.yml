@@ -28,10 +28,10 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
@@ -45,8 +45,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -59,6 +59,16 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt numpy opencv-python-headless
+      - name: Frontend packages for the red-line frontend tests
+        run: npm ci --prefix frontend
+      - name: Required red-line contracts (RL)
+        run: python scripts/quality_gate.py --group redline --report quality/redline.json
+      - name: Python wheel builds and installs
+        run: |
+          pip wheel --no-deps --wheel-dir /tmp/autoclip-wheel .
+          python -m venv /tmp/wheel-venv
+          /tmp/wheel-venv/bin/pip install --no-deps /tmp/autoclip-wheel/autoclip_mcp-*-py3-none-any.whl
+          cd /tmp && /tmp/wheel-venv/bin/python -c "import backend, tomllib, pathlib; v = tomllib.loads(pathlib.Path('$GITHUB_WORKSPACE/pyproject.toml').read_text())['project']['version']; assert backend.__version__ == v, (backend.__version__, v); print('wheel', v)"
       - name: Tests that need only ffmpeg and pip packages
         env:
           PYTHONPATH: ${{ github.workspace }}

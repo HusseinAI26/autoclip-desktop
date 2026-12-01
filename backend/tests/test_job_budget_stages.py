@@ -47,6 +47,10 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setenv('AUTOCLIP_DATA_DIR', str(tmp_path))
     monkeypatch.setenv('AUTOCLIP_APP_DIR', str(tmp_path))
     (tmp_path / 'privacy.json').write_text('{"crash_reports":false}')
+    # A render here may mark a hardware encoder broken for the process; keep that inside this test.
+    from backend.services import video_encoder
+    monkeypatch.setattr(video_encoder, '_broken', set())
+    monkeypatch.setattr(video_encoder, '_chosen', None)
     monkeypatch.setattr(jobs, 'capture_studio_exception', lambda *args, **kwargs: None)
     monkeypatch.setattr(jobs, 'mark_project', lambda *args, **kwargs: None)
     monkeypatch.setattr(jobs, 'sync_project_completion', lambda *args, **kwargs: None)
